@@ -4,6 +4,21 @@ import type {TimelineItem} from "~/types/types";
 
 const items: TimelineItem[] = [
   {
+    start: '2026',
+    end: '2027',
+    duration: null,
+    title: 'KuroBar',
+    icon_path: 'icons/kurobar.svg',
+    description: 'A macOS menu bar rebuilt around the notch, with rich popups and power-user features.',
+    tags: ['MacOS', 'Swift'],
+    links: [
+      {
+        name: 'Website',
+        url: 'https://kurobar.app'
+      }
+    ],
+  },
+  {
     start: '2024',
     end: '2026',
     duration: null,
