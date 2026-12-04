@@ -7,7 +7,7 @@ useHead({ title: props.error.statusCode === 404 ? 'Not found' : 'Error' })
 
 <template>
   <SiteNav/>
-  <section class="band hue" style="--h: 316">
+  <section class="band hue" style="--h: 345">
     <div class="container error">
       <h2 class="title">{{ error.statusCode === 404 ? 'Lost piece' : 'Oops' }}</h2>
       <p class="lead">

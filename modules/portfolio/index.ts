@@ -1,5 +1,5 @@
-import { existsSync, readdirSync, readFileSync, rmSync } from 'node:fs'
-import { join, relative } from 'node:path'
+import { existsSync, readdirSync, readFileSync, rmSync, watch } from 'node:fs'
+import { join } from 'node:path'
 import { addTemplate, addTypeTemplate, defineNuxtModule, updateTemplates, useLogger } from '@nuxt/kit'
 import { parse } from 'yaml'
 import { z } from 'zod'
@@ -32,7 +32,7 @@ export default defineNuxtModule({
     addTemplate({
       filename: 'portfolio-data.mjs',
       write: true,
-      getContents: () => `export default ${JSON.stringify({ config: data.config, entries: data.entries })}`,
+      getContents: () => `export default ${JSON.stringify({ config: hideEmail(data.config), entries: data.entries })}`,
     })
     addTypeTemplate({
       filename: 'types/portfolio-data.d.ts',
@@ -70,16 +70,37 @@ export default defineNuxtModule({
       })
     })
 
-    nuxt.hook('builder:watch', async (_event, path) => {
-      const rel = relative(contentDir, join(nuxt.options.rootDir, path))
-      if (rel.startsWith('..')) return
-      if (rel === 'config.yaml' || rel.startsWith('entries') || rel.endsWith('index.md')) {
-        data = load()
-        await updateTemplates({ filter: t => t.filename === 'portfolio-data.mjs' })
-      }
-    })
+    // Nuxt only watches app/, so watch content/ ourselves to reload the data while developing
+    if (nuxt.options.dev) {
+      let pending: ReturnType<typeof setTimeout> | undefined
+      const watcher = watch(contentDir, { recursive: true }, (_event, file) => {
+        if (!file || !(file === 'config.yaml' || file.startsWith('entries') || file.endsWith('index.md'))) return
+        clearTimeout(pending)
+        pending = setTimeout(async () => {
+          try {
+            data = load()
+            await updateTemplates({ filter: t => t.filename === 'portfolio-data.mjs' })
+          }
+          catch (error) {
+            logger.error(error)
+          }
+        }, 100)
+      })
+      nuxt.hook('close', () => watcher.close())
+    }
   },
 })
+
+/**
+ * Keeps the email address out of the HTML and the scripts as plain text, so scrapers that grep
+ * for addresses miss it: it ships reversed and base64-encoded, and is decoded when someone asks for it.
+ */
+function hideEmail(config: PortfolioConfig): PortfolioConfig {
+  const { email, ...site } = config.site
+  if (!email) return config
+  const emailKey = Buffer.from([...email].reverse().join(''), 'utf8').toString('base64')
+  return { ...config, site: { ...site, emailKey } }
+}
 
 export function entryPath(entry: Pick<Entry, 'id' | 'kind'>) {
   return `${entry.kind === 'project' ? '/projects' : '/experience'}/${entry.id}`

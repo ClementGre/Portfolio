@@ -48,7 +48,7 @@ const onClick = (e: MouseEvent) => {
   position fixed
   inset 0
   z-index 100
-  background hsla(168, 20%, 10%, .85)
+  background unquote('oklch(0.2 0.02 175 / .88)')
   display flex
   align-items center
   justify-content center

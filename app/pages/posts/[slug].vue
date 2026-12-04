@@ -17,6 +17,12 @@ const color = linked[0] ? entryColor(linked[0]) : t?.color
 const cover = resolvePostMedia(p.cover, p.path)
 const storyOf = linked.filter(e => `/posts/${e.story}` === p.path)
 
+// Neighbours in the posts list, which is newest first
+const { data: posts } = await usePosts()
+const index = computed(() => posts.value.findIndex(x => x.path === p.path))
+const newer = computed(() => index.value > 0 ? posts.value[index.value - 1] : undefined)
+const older = computed(() => index.value >= 0 ? posts.value[index.value + 1] : undefined)
+
 useSeoMeta({
   title: p.title,
   ogTitle: p.title,
@@ -32,7 +38,7 @@ useSeoMeta({
   <article class="hue" :style="hueStyle(color)" :lang="post!.lang">
     <section class="band">
       <div class="container narrow head">
-        <NuxtLink to="/posts" class="back"><Icon name="ph:arrow-left"/> All posts</NuxtLink>
+        <PageCrumbs :parent="{ label: 'Posts', to: '/posts' }" :current="p.title"/>
         <p class="meta">
           <Chip :label="t?.label ?? p.type" :color="t?.color" solid/>
           <time :datetime="toDate(p.date).toISOString().slice(0, 10)">{{ formatDate(p.date) }}</time>
@@ -59,11 +65,23 @@ useSeoMeta({
             See its page for the latest status and every update.
           </p>
           <p>
-            Questions or thoughts? Reach me on
-            <a :href="site.links.linkedin" target="_blank" rel="noopener">LinkedIn</a> or
-            <a :href="site.links.github" target="_blank" rel="noopener">GitHub</a>.
+            Questions or thoughts? <ContactButton variant="inline" label="Send me an email"/>.
           </p>
         </footer>
+        <nav class="post-nav" aria-label="More posts">
+          <NuxtLink v-if="older" :to="older.path" class="older">
+            <span class="dir"><Icon name="ph:arrow-left"/> Older</span>
+            <span class="title">{{ older.title }}</span>
+          </NuxtLink>
+          <span v-else/>
+          <NuxtLink v-if="newer" :to="newer.path" class="newer">
+            <span class="dir">Newer <Icon name="ph:arrow-right"/></span>
+            <span class="title">{{ newer.title }}</span>
+          </NuxtLink>
+        </nav>
+        <div class="all-posts">
+          <LinkButton href="/posts" text="All posts" icon="ph:list-bullets"/>
+        </div>
       </div>
     </section>
   </article>
@@ -76,16 +94,6 @@ useSeoMeta({
 .head
   padding-bottom 2rem
 
-.back
-  display inline-flex
-  align-items center
-  gap .35rem
-  color var(--c)
-  text-decoration none
-  font-size .95rem
-
-  &:hover
-    color var(--c-darker)
 
 .meta
   display flex
@@ -132,4 +140,58 @@ h1
 
   a
     color var(--c-darker)
+
+.post-nav
+  display grid
+  grid-template-columns 1fr 1fr
+  gap 1rem
+  margin-top 2rem
+
+  a
+    display flex
+    flex-direction column
+    gap .3rem
+    padding .9rem 1rem
+    border-radius .5rem
+    border 1px solid var(--c-lighter)
+    text-decoration none
+    color var(--c-darker)
+    transition background-color .15s ease, border-color .15s ease
+
+    &:hover
+      background var(--c-bg)
+      border-color var(--c-light)
+
+  .newer
+    text-align right
+    grid-column 2
+
+  .dir
+    display inline-flex
+    align-items center
+    gap .3rem
+    font-size .85rem
+    color var(--c)
+
+  .newer .dir
+    align-self flex-end
+
+  .title
+    line-height 1.4
+    display -webkit-box
+    -webkit-line-clamp 2
+    -webkit-box-orient vertical
+    overflow hidden
+
+.all-posts
+  display flex
+  justify-content center
+  margin-top 1.5rem
+
+@media (max-width: 560px)
+  .post-nav
+    grid-template-columns 1fr
+
+    .newer
+      grid-column 1
 </style>

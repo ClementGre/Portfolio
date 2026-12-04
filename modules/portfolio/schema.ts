@@ -11,6 +11,9 @@ export const configSchema = z.object({
     description: z.string(),
     headline: z.array(z.string()),
     links: z.record(z.string(), z.string()),
+    // Never shipped as is: the module replaces it with emailKey, decoded in the browser on demand
+    email: z.string().email().optional(),
+    emailKey: z.string().optional(),
   }),
   palette: z.record(z.string(), z.number()),
   statuses: z.record(slug, colored),

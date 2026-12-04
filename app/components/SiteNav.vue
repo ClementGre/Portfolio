@@ -32,7 +32,7 @@ nav
   position sticky
   top 0
   z-index 50
-  background hsla(0, 0%, 98%, .82)
+  background unquote('oklch(0.985 0.005 85 / .82)')
   backdrop-filter blur(10px) saturate(1.4)
   border-bottom 1px solid hsla(0, 0%, 0%, .06)
 
@@ -65,8 +65,8 @@ nav
   color $p-green-darker
 
   .initials
-    font-family var(--sans)
-    font-weight 800
+    font-family var(--outline)
+    font-weight 700
     font-size 1.15rem
     letter-spacing -.02em
     color transparent

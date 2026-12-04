@@ -30,7 +30,8 @@ defineProps<{ items: Entry[] }>()
     width 0
     border-left 2px dashed var(--c-light)
 
+// On phones the pieces are centred above their cards, and the spine runs down the middle, behind the cards
 @media (max-width: 640px)
   .timeline:before
-    display none
+    left calc(50% - 1px)
 </style>

@@ -2,7 +2,11 @@
 const { site } = usePortfolio()
 
 // Rows of the outlined name drifting in the background. The pointer adds a light parallax.
-const rows = 7
+const [first, ...rest] = site.headline
+const rows = 14
+// The rows take the hues of the page's sections (green, pink, orange) for a little variety
+const { config } = usePortfolio()
+const rowHues = ['green', 'pink', 'green', 'orange'].map(c => config.palette[c])
 const hero = ref<HTMLElement>()
 const onMove = (e: PointerEvent) => {
   const el = hero.value
@@ -16,7 +20,7 @@ const onMove = (e: PointerEvent) => {
 <template>
   <header ref="hero" class="hero" @pointermove="onMove">
     <div class="name-bg" aria-hidden="true">
-      <div v-for="i in rows" :key="i" class="row" :class="{ odd: i % 2 }" :style="{ '--i': i }">
+      <div v-for="i in rows" :key="i" class="row" :class="{ odd: i % 2 }" :style="{ '--i': i, '--row-h': rowHues[i % rowHues.length] }">
         <span v-for="j in 4" :key="j">Clément Grennerat</span>
       </div>
     </div>
@@ -25,9 +29,15 @@ const onMove = (e: PointerEvent) => {
         <span class="hey">Hey,</span>
         I’m <span class="name">Clément<br>Grennerat</span>
       </h1>
-      <ul class="headline">
-        <li v-for="(part, i) in site.headline" :key="part" :style="{ '--d': `${.35 + i * .12}s` }">{{ part }}</li>
-      </ul>
+      <div class="headline-clip">
+        <!-- The other items are grouped so that a wrap always happens after the first one first -->
+        <ul class="headline">
+          <li class="part" style="--d: .35s">{{ first }}</li>
+          <li v-if="rest.length" class="rest">
+            <span v-for="(part, i) in rest" :key="part" class="part" :style="{ '--d': `${.47 + i * .12}s` }">{{ part }}</span>
+          </li>
+        </ul>
+      </div>
     </div>
   </header>
 </template>
@@ -45,8 +55,9 @@ const onMove = (e: PointerEvent) => {
   min-height 480px
   display flex
   align-items center
-  background $bg-white var(--paper)
-  box-shadow inset 0 -30px 60px -40px hsla(168, 20%, 20%, .25)
+  // Paper, over soft washes of the section colours
+  background unquote("var(--paper), radial-gradient(45% 60% at 90% 15%, oklch(0.94 0.035 345 / .7), transparent 70%), radial-gradient(40% 55% at 75% 100%, oklch(0.94 0.04 50 / .6), transparent 70%), radial-gradient(55% 70% at 10% 25%, oklch(0.95 0.03 175 / .7), transparent 70%)") $bg-light
+  border-bottom 1px solid unquote('oklch(0.9 0.012 85)')
 
 .name-bg
   position absolute
@@ -61,7 +72,9 @@ const onMove = (e: PointerEvent) => {
   line-height 1
   pointer-events none
   user-select none
-  mask-image radial-gradient(ellipse 70% 75% at 50% 50%, black 30%, transparent 100%)
+  // Fainter behind the text on the left, fading out at the edges
+  mask-image unquote('linear-gradient(97deg, rgb(0 0 0 / .4) 20%, rgb(0 0 0 / .55) 45%, black 75%), radial-gradient(ellipse 80% 80% at 55% 50%, black 40%, transparent 100%)')
+  mask-composite intersect
 
   .row
     display flex
@@ -75,9 +88,10 @@ const onMove = (e: PointerEvent) => {
       margin-left -2.5em
 
     span
+      font-family var(--outline-serif)
       font-weight 700
       color transparent
-      -webkit-text-stroke 1px hsla(168, 25%, 45%, .22)
+      -webkit-text-stroke 1px unquote('oklch(0.5 0.07 var(--row-h) / .3)')
 
 @keyframes drift
   from
@@ -103,7 +117,7 @@ const onMove = (e: PointerEvent) => {
   .name
     color $p-green-dark
     font-weight 700
-    background linear-gradient(transparent 72%, hsla(168, 70%, 85%, .8) 72%, hsla(168, 70%, 85%, .8) 92%, transparent 92%)
+    background linear-gradient(transparent 72%, unquote('oklch(0.885 0.06 175 / .8)') 72%, unquote('oklch(0.885 0.06 175 / .8)') 92%, transparent 92%)
     background-size 0 100%
     background-repeat no-repeat
     animation highlight 1.1s .6s cubic-bezier(.6, 0, .2, 1) forwards
@@ -116,41 +130,50 @@ const onMove = (e: PointerEvent) => {
     width 1.2em
     height .06em
     border-radius .03em
-    margin-top .18em
-    margin-bottom .3em
+    margin-top .32em
+    margin-bottom .35em
     background-color $p-green-dark
 
+.headline-clip
+  overflow-x clip
+
 .headline
+  // Every item starts with a diamond, kept in a gutter left of its text. The list is shifted left
+  // by that gutter inside .headline-clip, which hides it: an item starting a line shows no diamond.
+  --gutter 1.6em
   list-style none
-  margin 0
+  margin 0 0 0 calc(var(--gutter) * -1)
   padding 0
   display flex
   flex-wrap wrap
-  align-items center
   font-size .3em
   color $p-green-darker
   line-height 1.5
 
-  li
-    display inline-flex
-    align-items center
+  .rest
+    display flex
+    flex-wrap wrap
+
+  .part
+    position relative
+    padding-left var(--gutter)
     animation rise .8s cubic-bezier(.2, .7, .2, 1) both
     animation-delay var(--d)
 
-    &:first-child
-      font-weight 700
-      color $p-green-dark
-
-    // Separator: a small pastel puzzle-like diamond
-    & + li:before
+    &:before
       content ''
-      display inline-block
-      width .42em
-      height .42em
-      margin 0 .8em
+      position absolute
+      left .6em
+      top .55em
+      width .4em
+      height .4em
       border-radius .1em
       background $p-green-light
       transform rotate(45deg)
+
+  > .part
+    font-weight 700
+    color $p-green-dark
 
 @keyframes rise
   from
@@ -162,15 +185,12 @@ const onMove = (e: PointerEvent) => {
     background-size 100% 100%
 
 @media (max-width: 720px)
-  .headline
-    flex-direction column
-    align-items flex-start
-
-    li + li:before
-      display none
+  // The text spans the whole width on phones: keep the name evenly faint
+  .name-bg
+    mask-image unquote('radial-gradient(ellipse 80% 80% at 50% 50%, rgb(0 0 0 / .5) 40%, transparent 100%)')
 
 @media (prefers-reduced-motion: reduce)
-  .name-bg .row, .greeting, .headline li
+  .name-bg .row, .greeting, .headline .part
     animation none
   .greeting .name
     animation none

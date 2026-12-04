@@ -26,6 +26,7 @@ useSeoMeta({ title: site.name, ogTitle: site.name })
       <div class="links" :data-reveal="0.2">
         <LinkButton :href="site.links.github!" text="GitHub" icon="simple-icons:github"/>
         <LinkButton :href="site.links.linkedin!" text="LinkedIn" icon="ph:linkedin-logo-fill"/>
+        <ContactButton/>
         <LinkButton href="/about" text="More about me" icon="ph:user"/>
       </div>
     </div>

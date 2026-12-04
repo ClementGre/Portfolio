@@ -6,30 +6,39 @@
   font-weight 400 700
   font-display swap
 
+// Outlined text (-webkit-text-stroke) uses fixed-weight copies of Inter and Domine whose overlapping
+// contours were merged, so the stroke only draws the letters' outer edges.
 @font-face
-  font-family 'Inter'
-  src url('/fonts/inter.ttf') format('truetype')
-  font-weight 100 900
+  font-family 'Inter Outline'
+  src url('/fonts/inter-700-outline.woff2') format('woff2')
+  font-weight 700
+  font-display swap
+
+@font-face
+  font-family 'Domine Outline'
+  src url('/fonts/domine-700-outline.woff2') format('woff2')
+  font-weight 700
   font-display swap
 
 :root
   --serif 'Domine', Georgia, serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji'
-  --sans 'Inter', system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji'
+  --outline 'Inter Outline', system-ui, sans-serif
+  --outline-serif 'Domine Outline', Georgia, serif
   --mono ui-monospace, 'SF Mono', Menlo, Consolas, monospace
   --container 900px
-  --h 168
+  --h 175
   // Subtle paper grain, layered over every background
-  --paper url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .25 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")
+  --paper url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .25 0 0 0 .45 -.19'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")
 
-// A colour family, from the hue in --h. Set --h with the same element's class .hue.
+// A colour family, from the OKLCH hue in --h (palette in content/config.yaml). Set --h with the same element's class .hue.
 .hue
-  --c-darker unquote('hsl(var(--h) 11% 18%)')
-  --c-dark unquote('hsl(var(--h) 11% 27%)')
-  --c unquote('hsl(var(--h) 20% 32%)')
-  --c-mid unquote('hsl(var(--h) 35% 62%)')
-  --c-light unquote('hsl(var(--h) 70% 85%)')
-  --c-lighter unquote('hsl(var(--h) 70% 90%)')
-  --c-bg unquote('hsl(var(--h) 60% 95%)')
+  --c-darker unquote('oklch(0.29 0.03 var(--h))')
+  --c-dark unquote('oklch(0.37 0.035 var(--h))')
+  --c unquote('oklch(0.48 0.075 var(--h))')
+  --c-mid unquote('oklch(0.68 0.08 var(--h))')
+  --c-light unquote('oklch(0.885 0.06 var(--h))')
+  --c-lighter unquote('oklch(0.925 0.036 var(--h))')
+  --c-bg unquote('oklch(0.965 0.015 var(--h))')
 
 html, body
   margin 0
@@ -50,11 +59,11 @@ a
   color inherit
 
 ::selection
-  background unquote('hsl(var(--h) 70% 85%)')
+  background unquote('oklch(0.885 0.06 var(--h))')
 
 div.container
   width var(--container)
-  max-width calc(100vw - 2em)
+  max-width calc(100vw - 2rem)
   padding 2.5rem 0
   margin 0 auto
 
@@ -65,12 +74,12 @@ section.band
   background-image var(--paper)
 
   &.white
-    background-color white
+    background-color $bg-white
 
   h2.title
     margin 0 0 .2em
     font-size 3rem
-    font-family var(--sans)
+    font-family var(--outline)
     font-weight 700
     color transparent
     -webkit-text-stroke 1px var(--c)
@@ -110,7 +119,7 @@ section.band
     position absolute
     inset 0
     border-radius inherit
-    background radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), unquote('hsl(var(--h) 70% 90% / .9)'), transparent 70%)
+    background radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), unquote('oklch(0.925 0.036 var(--h) / .9)'), transparent 70%)
     opacity 0
     transition opacity .3s ease
     z-index -1
@@ -203,7 +212,7 @@ html.js .timeline-item:not(.revealed) .piece
     border-radius .25rem
 
   pre
-    background unquote('hsl(var(--h) 30% 97%)')
+    background unquote('oklch(0.98 0.01 var(--h))')
     border 1px solid var(--c-lighter)
     border-radius .5rem
     padding 1rem 1.2rem

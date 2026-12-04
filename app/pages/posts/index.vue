@@ -26,7 +26,7 @@ useSeoMeta({ title: 'Posts', ogTitle: 'Posts', description: 'Stories, build logs
       <h2 class="title">Posts</h2>
       <p class="lead">
         Stories behind my projects, build logs, announcements and retrospectives.
-        <a href="/rss.xml" class="rss"><Icon name="ph:rss-simple-bold"/> RSS</a>
+        <RssButton class="rss"/>
       </p>
       <div v-if="types.length > 1" class="filters" role="group" aria-label="Filter by type">
         <button type="button" :class="{ on: !active }" @click="router.replace({ query: {} })">All</button>
@@ -96,7 +96,7 @@ useSeoMeta({ title: 'Posts', ogTitle: 'Posts', description: 'Stories, build logs
 
 .year-label
   margin .9rem 0 0
-  font-family var(--sans)
+  font-family var(--outline)
   font-size 1.6rem
   font-weight 700
   color transparent

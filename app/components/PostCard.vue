@@ -86,7 +86,7 @@ h3
 
 .summary
   margin 0
-  color hsl(0, 0%, 20%)
+  color unquote('oklch(0.28 0.01 70)')
   line-height 1.55
 
 .entries

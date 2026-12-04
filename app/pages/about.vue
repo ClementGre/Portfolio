@@ -27,11 +27,12 @@ useSeoMeta({ title: 'About', ogTitle: 'About', description: site.description })
       <div class="links">
         <LinkButton :href="site.links.github!" text="GitHub" icon="simple-icons:github"/>
         <LinkButton :href="site.links.linkedin!" text="LinkedIn" icon="ph:linkedin-logo-fill"/>
+        <ContactButton/>
         <LinkButton :href="site.links.resume!" text="Resume (PDF)" icon="ph:file-text"/>
       </div>
     </div>
   </section>
-  <section class="band hue" :style="hueStyle('orange')">
+  <section id="experience" class="band hue" :style="hueStyle('orange')">
     <div class="container">
       <h2 class="title">Experience</h2>
       <p class="lead">Studies, internships and associations.</p>

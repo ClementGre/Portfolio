@@ -12,6 +12,7 @@ const st = computed(() => status(props.item.status))
     <div class="piece" :class="{ first, last }" aria-hidden="true">
       <svg viewBox="0 0 100 100" class="shape">
         <!-- A jigsaw piece: a knob on top, a socket at the bottom, so consecutive pieces fit together -->
+        <path class="shadow" d="M 6 22 L 40 22 C 43 22 44 19 42 16 A 9 9 0 1 1 58 16 C 56 19 57 22 60 22 L 94 22 Q 100 22 100 28 L 100 94 Q 100 100 94 100 L 60 100 C 57 100 56 97 58 94 A 9 9 0 1 0 42 94 C 44 97 43 100 40 100 L 6 100 Q 0 100 0 94 L 0 28 Q 0 22 6 22 Z"/>
         <path d="M 6 22 L 40 22 C 43 22 44 19 42 16 A 9 9 0 1 1 58 16 C 56 19 57 22 60 22 L 94 22 Q 100 22 100 28 L 100 94 Q 100 100 94 100 L 60 100 C 57 100 56 97 58 94 A 9 9 0 1 0 42 94 C 44 97 43 100 40 100 L 6 100 Q 0 100 0 94 L 0 28 Q 0 22 6 22 Z"/>
       </svg>
       <p class="years">
@@ -57,11 +58,17 @@ const st = computed(() => status(props.item.status))
     width 100%
     height 100%
     fill var(--c)
-    filter drop-shadow(0 2px 3px hsla(0, 0%, 0%, .15))
+    overflow visible
+
+    // A copy of the shape, offset and faded, as the shadow
+    .shadow
+      fill hsla(0, 0%, 0%, .14)
+      transform translateY(2.5px)
 
   .years
     position absolute
-    inset 22px 0 6px
+    // The solid part of the piece: below the knob's base (22%), above the hole (81%)
+    inset 22% 0 19%
     margin 0
     display flex
     flex-direction column
@@ -70,7 +77,7 @@ const st = computed(() => status(props.item.status))
     color white
     font-weight 700
     font-size 1.05rem
-    line-height 1.3
+    line-height 1.2
 
     .end
       opacity .75
@@ -162,7 +169,10 @@ h3
   .piece
     width 70px
     height 70px
-    align-self flex-start
+    align-self center
+
+    .years
+      font-size .85rem
 
   .read
     opacity 1

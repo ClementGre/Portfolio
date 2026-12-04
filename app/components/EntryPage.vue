@@ -24,10 +24,8 @@ useSeoMeta({ title: item.title, ogTitle: item.title, description: item.tagline, 
 <template>
   <div class="hue entry" :style="hueStyle(entryColor(item))">
     <section class="band">
-      <div class="container">
-        <NuxtLink :to="kind === 'project' ? '/projects' : '/about'" class="back">
-          <Icon name="ph:arrow-left"/> {{ kind === 'project' ? 'All projects' : 'About' }}
-        </NuxtLink>
+      <div class="container narrow">
+        <PageCrumbs :parent="kind === 'project' ? { label: 'Projects', to: '/projects' } : { label: 'Experience', to: '/about#experience' }" :current="item.title"/>
         <EntryHeader :item="item"/>
       </div>
     </section>
@@ -74,22 +72,10 @@ useSeoMeta({ title: item.title, ogTitle: item.title, description: item.tagline, 
 .narrow
   --container 760px
 
-.back
-  display inline-flex
-  align-items center
-  gap .35rem
-  color var(--c)
-  text-decoration none
-  font-size .95rem
-  padding .25rem 0
-
-  &:hover
-    color var(--c-darker)
-
 .description
   font-size 1.12rem
   line-height 1.7
-  color hsl(0, 0%, 20%)
+  color unquote('oklch(0.28 0.01 70)')
 
   p
     margin 0 0 .8rem

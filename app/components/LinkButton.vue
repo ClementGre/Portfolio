@@ -16,16 +16,16 @@ const external = computed(() => /^https?:\/\//.test(props.href))
   align-items center
   gap .4rem
   text-decoration none
-  background-color var(--c-lighter, hsla(168, 70%, 90%, 1))
-  color var(--c, hsla(168, 20%, 32%, 1))
+  background-color var(--c-lighter, oklch(0.925 0.036 175))
+  color var(--c, oklch(0.48 0.075 175))
   padding .4rem .65rem
   border-radius .25rem
   font-size .95rem
   transition background-color .15s ease, color .15s ease, transform .15s ease
 
   &:hover
-    background-color var(--c-light, hsla(168, 70%, 85%, 1))
-    color var(--c-darker, hsla(168, 11%, 18%, 1))
+    background-color var(--c-light, oklch(0.885 0.06 175))
+    color var(--c-darker, oklch(0.29 0.03 175))
     transform translateY(-1px)
 
   .icon

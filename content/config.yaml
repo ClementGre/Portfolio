@@ -13,16 +13,19 @@ site:
     github: https://github.com/ClementGre
     linkedin: https://www.linkedin.com/in/clement-gre/
     resume: /resume.pdf
+  # Shown in the contact dialog. It is encoded in the built site, never written out in the HTML.
+  email: clement.grennerat@clgr.io
 
-# Colour families, as HSL hues. Every colour below references one of these.
+# Colour families, as OKLCH hues (0-360). Every colour below references one of these.
+# Each family gets the same lightness and intensity, so any hue fits in.
 palette:
-  green: 168
-  pink: 316
-  orange: 16
-  rose: 348
-  blue: 205
-  lavender: 260
-  yellow: 42
+  green: 175
+  pink: 345
+  orange: 50
+  rose: 15
+  blue: 245
+  lavender: 295
+  yellow: 90
 
 statuses:
   in-progress: { label: In progress, color: blue }

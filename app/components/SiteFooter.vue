@@ -9,7 +9,8 @@ const { site } = usePortfolio()
       <div class="links">
         <a :href="site.links.github" target="_blank" rel="noopener" aria-label="GitHub"><Icon name="simple-icons:github"/></a>
         <a :href="site.links.linkedin" target="_blank" rel="noopener" aria-label="LinkedIn"><Icon name="ph:linkedin-logo-fill"/></a>
-        <a href="/rss.xml" aria-label="RSS feed"><Icon name="ph:rss-simple-bold"/></a>
+        <ContactButton variant="icon" label="Email"/>
+        <RssButton icon-only/>
       </div>
     </div>
   </footer>
@@ -40,9 +41,11 @@ footer
 .links
   display flex
   gap 1rem
+  align-items center
   font-size 1.25rem
 
-  a
+  a, :deep(.contact)
+    display inline-flex
     color $p-green-light
     opacity .8
     transition opacity .2s ease, transform .2s ease
