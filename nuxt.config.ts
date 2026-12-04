@@ -1,35 +1,39 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-    compatibilityDate: '2024-11-01',
+  compatibilityDate: '2026-12-01',
+  devtools: { enabled: true },
 
-    devtools: {
-        enabled: true
+  modules: ['./modules/portfolio', '@nuxt/content', '@nuxt/icon'],
+
+  css: ['~/assets/styles/main.styl'],
+
+  app: {
+    head: {
+      htmlAttrs: { lang: 'en' },
+      link: [
+        { rel: 'icon', href: '/favicon.ico' },
+        { rel: 'alternate', type: 'application/rss+xml', title: 'Clément Grennerat', href: '/rss.xml' },
+        { rel: 'preload', href: '/fonts/domine.ttf', as: 'font', type: 'font/ttf', crossorigin: '' },
+      ],
+      script: [{ innerHTML: "document.documentElement.classList.add('js')" }],
     },
+  },
 
-    app: {
-        head: {
-            charset: 'utf-8',
-            viewport: 'width=device-width, initial-scale=1',
-            script: [
-                {
-                    src: 'https://ackee.clgr.io/jquerydom.js',
-                    async: true,
-                    'data-ackee-server': 'https://ackee.clgr.io',
-                    'data-ackee-domain-id': '47efb994-ddae-49a6-b9ff-c433ae614ede'
-                }
-            ]
-        }
+  content: {
+    experimental: { sqliteConnector: 'native' },
+    build: {
+      markdown: {
+        highlight: { theme: 'github-light', langs: ['rust', 'swift', 'java', 'c', 'ts', 'js', 'bash', 'yaml', 'json', 'python', 'php', 'vue', 'css', 'html', 'toml', 'dockerfile'] },
+        toc: { depth: 3 },
+      },
     },
+  },
 
-    fontawesome: {
-        component: 'fa',
-        icons: {
-            solid: ['arrow-up-right-from-square'],
-            regular: ['file-lines'],
-            brands: ['github', 'linkedin']
-        }
-    },
+  icon: {
+    serverBundle: { collections: ['ph', 'simple-icons'] },
+  },
 
-    css: [`assets/styles/main.styl`],
-    modules: ['@vesp/nuxt-fontawesome']
+  nitro: {
+    prerender: { crawlLinks: true, failOnError: true },
+  },
 })

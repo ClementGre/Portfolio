@@ -1,0 +1,58 @@
+# Site-wide settings and vocabularies.
+# Tags, post types and statuses used anywhere else must be declared here: the build fails otherwise.
+
+site:
+  name: Clément Grennerat
+  url: https://clementgrennerat.com
+  description: Final-year CS engineering student at INSA Lyon. Full-stack builder, from UX to infrastructure, and open-source maintainer.
+  headline:
+    - Final-year CS engineering student at INSA Lyon
+    - Full-stack builder, from UX to infrastructure
+    - Open-source maintainer
+  links:
+    github: https://github.com/ClementGre
+    linkedin: https://www.linkedin.com/in/clement-gre/
+    resume: /resume.pdf
+
+# Colour families, as HSL hues. Every colour below references one of these.
+palette:
+  green: 168
+  pink: 316
+  orange: 16
+  rose: 348
+  blue: 205
+  lavender: 260
+  yellow: 42
+
+statuses:
+  in-progress: { label: In progress, color: blue }
+  maintained: { label: Maintained, color: green }
+  done: { label: Done, color: lavender }
+  archived: { label: Archived, color: orange }
+
+# Post types. `inlinable` types can be an entry's `story`, shown on the entry page.
+types:
+  story: { label: Story, color: green, inlinable: true }
+  retrospective: { label: Retrospective, color: lavender, inlinable: true }
+  announcement: { label: Announcement, color: pink }
+  update: { label: Update, color: blue }
+  note: { label: Note, color: yellow }
+
+# Category tags, used for filtering. Technologies and skills go in an entry's free `skills` list instead.
+tags:
+  dev: { label: Dev, color: pink }
+  tinkering: { label: Tinkering, color: green }
+  hardware: { label: Hardware, color: orange }
+  infra: { label: Infra, color: blue }
+  self-hosted: { label: Self-hosted, color: blue }
+  open-source: { label: Open source, color: lavender }
+  desktop: { label: Desktop, color: rose }
+  macos: { label: macOS, color: rose }
+  windows: { label: Windows, color: rose }
+  mobile: { label: Mobile, color: rose }
+  web: { label: Web, color: rose }
+  game: { label: Game, color: yellow }
+  leadership: { label: Leadership, color: orange }
+  research: { label: Research, color: lavender }
+  consulting: { label: Consulting, color: yellow }
+  school: { label: School, color: green }

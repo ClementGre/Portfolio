@@ -1,0 +1,241 @@
+@import 'variables.styl'
+
+@font-face
+  font-family 'Domine'
+  src url('/fonts/domine.ttf') format('truetype')
+  font-weight 400 700
+  font-display swap
+
+@font-face
+  font-family 'Inter'
+  src url('/fonts/inter.ttf') format('truetype')
+  font-weight 100 900
+  font-display swap
+
+:root
+  --serif 'Domine', Georgia, serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji'
+  --sans 'Inter', system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji'
+  --mono ui-monospace, 'SF Mono', Menlo, Consolas, monospace
+  --container 900px
+  --h 168
+  // Subtle paper grain, layered over every background
+  --paper url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .25 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")
+
+// A colour family, from the hue in --h. Set --h with the same element's class .hue.
+.hue
+  --c-darker unquote('hsl(var(--h) 11% 18%)')
+  --c-dark unquote('hsl(var(--h) 11% 27%)')
+  --c unquote('hsl(var(--h) 20% 32%)')
+  --c-mid unquote('hsl(var(--h) 35% 62%)')
+  --c-light unquote('hsl(var(--h) 70% 85%)')
+  --c-lighter unquote('hsl(var(--h) 70% 90%)')
+  --c-bg unquote('hsl(var(--h) 60% 95%)')
+
+html, body
+  margin 0
+  padding 0
+  background $bg-light var(--paper)
+  color $text-dark
+  -webkit-font-smoothing antialiased
+  text-rendering optimizeLegibility
+
+*
+  font-family var(--serif)
+  box-sizing border-box
+
+code, pre, kbd
+  font-family var(--mono)
+
+a
+  color inherit
+
+::selection
+  background unquote('hsl(var(--h) 70% 85%)')
+
+div.container
+  width var(--container)
+  max-width calc(100vw - 2em)
+  padding 2.5rem 0
+  margin 0 auto
+
+// Section band: a full-width coloured background with an outlined title
+section.band
+  width 100%
+  background-color var(--c-bg)
+  background-image var(--paper)
+
+  &.white
+    background-color white
+
+  h2.title
+    margin 0 0 .2em
+    font-size 3rem
+    font-family var(--sans)
+    font-weight 700
+    color transparent
+    -webkit-text-stroke 1px var(--c)
+    transition color .4s ease
+
+    &:hover
+      color var(--c-lighter)
+
+    &:after
+      content ''
+      display block
+      width 1.2em
+      height .06em
+      border-radius .03em
+      margin-top .1em
+      background var(--c)
+
+  p.lead
+    color var(--c-darker)
+    max-width 620px
+    font-size 1.1rem
+    line-height 1.5
+    margin 0 0 1.5rem
+
+  .more
+    margin-top 1.5rem
+    display flex
+    justify-content flex-end
+
+// Cards that react to the cursor (see plugins/effects.client.ts)
+.glow
+  position relative
+  isolation isolate
+
+  &:before
+    content ''
+    position absolute
+    inset 0
+    border-radius inherit
+    background radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), unquote('hsl(var(--h) 70% 90% / .9)'), transparent 70%)
+    opacity 0
+    transition opacity .3s ease
+    z-index -1
+    pointer-events none
+
+  &:hover:before
+    opacity 1
+
+// Scroll reveal (see plugins/effects.client.ts). Only hidden when JavaScript runs, so content never stays invisible.
+html.js [data-reveal]
+  transition opacity .6s ease, transform .6s cubic-bezier(.2, .7, .2, 1)
+
+  &:not(.revealed)
+    opacity 0
+    transform translateY(14px)
+
+// Timeline pieces drop into place when their row appears
+html.js .timeline-item:not(.revealed) .piece
+  transform translateY(-18px) rotate(-6deg)
+
+@media (prefers-reduced-motion: reduce)
+  html.js [data-reveal]
+    opacity 1 !important
+    transform none !important
+    transition none
+
+  html.js .timeline-item .piece
+    transform none !important
+
+// Long-form text: posts and stories
+.prose
+  color $text-dark
+  font-size 1.08rem
+  line-height 1.75
+  overflow-wrap break-word
+
+  > *:first-child
+    margin-top 0
+
+  p, ul, ol, blockquote, pre, figure, table
+    margin 0 0 1.2em
+
+  h2, h3, h4
+    color var(--c-darker)
+    line-height 1.25
+    margin 2em 0 .6em
+    scroll-margin-top 5rem
+
+    a
+      text-decoration none
+
+  h2
+    font-size 1.6rem
+  h3
+    font-size 1.3rem
+  h4
+    font-size 1.1rem
+
+  a
+    color var(--c)
+    text-decoration-color var(--c-light)
+    text-decoration-thickness 2px
+    text-underline-offset 3px
+    transition text-decoration-color .2s ease
+
+    &:hover
+      text-decoration-color var(--c)
+
+  strong
+    color var(--c-darker)
+
+  blockquote
+    margin-left 0
+    padding .2em 0 .2em 1.2em
+    border-left 3px solid var(--c-light)
+    color var(--c-dark)
+    font-style italic
+
+  ul, ol
+    padding-left 1.4em
+
+  li + li
+    margin-top .3em
+
+  :not(pre) > code
+    font-size .88em
+    background var(--c-bg)
+    color var(--c-darker)
+    padding .1em .35em
+    border-radius .25rem
+
+  pre
+    background unquote('hsl(var(--h) 30% 97%)')
+    border 1px solid var(--c-lighter)
+    border-radius .5rem
+    padding 1rem 1.2rem
+    overflow-x auto
+    font-size .88rem
+    line-height 1.6
+
+    code
+      background none
+      padding 0
+
+  hr
+    border none
+    height 1px
+    background var(--c-light)
+    margin 2.5em auto
+    width 40%
+
+  table
+    border-collapse collapse
+    width 100%
+    font-size .95rem
+
+    th, td
+      border-bottom 1px solid var(--c-lighter)
+      padding .5em .7em
+      text-align left
+
+    th
+      color var(--c-darker)
+
+  img, video
+    max-width 100%
+    height auto
+    border-radius .5rem

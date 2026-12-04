@@ -1,0 +1,156 @@
+# Personal projects. Same schema as experience.yaml (see modules/portfolio/schema.ts).
+# `featured: <n>` shows the project on the home page, in ascending order.
+# `story: <post folder>` inlines that post on the project page.
+
+- id: kurobar
+  kind: project
+  title: KuroBar
+  tagline: A native macOS menu bar that makes the notch disappear
+  description: |
+    A macOS menu bar rebuilt around the notch: black and exactly the notch's height so the notch blends in, with tighter spacing, rebuilt and searchable app menus, and popups for per-app volume, music, calendar, stats, VPN and scripts.
+  tags: [dev, macos, desktop, open-source]
+  skills: [Swift, AppKit, SwiftUI]
+  period: { start: 2026-01 }
+  status: in-progress
+  featured: 1
+  icon: /icons/kurobar.svg
+  links:
+    - { label: Website, url: https://kurobar.app }
+
+- id: archypix
+  kind: project
+  title: Archypix
+  tagline: Federated, self-hostable photo library organised by tags
+  description: |
+    Everything is organised by hierarchical tags instead of albums, with rule-based auto-tagging, bidirectional WebDAV sync of tag hierarchies, and federated sharing across instances.
+  tags: [dev, self-hosted, web, open-source]
+  skills: [Rust, Axum, React, Postgres, Redis, S3]
+  period: { start: 2024-01 }
+  status: in-progress
+  featured: 2
+  icon: /icons/archypix.svg
+  links:
+    - { label: GitHub, url: https://github.com/ClementGre/Archypix }
+    - { label: Website, url: https://archypix.com }
+
+- id: threefingerdrag
+  kind: project
+  title: ThreeFingerDragOnWindows
+  tagline: macOS-style three-finger dragging on Windows, active on 14,000+ devices
+  description: |
+    Brings macOS-style three-finger dragging to Windows: drag windows or select text with a simple touchpad gesture, no button needed. Works on all Precision touchpads, and was active on 14,000+ devices within 6 months.
+  tags: [dev, windows, desktop, open-source]
+  skills: [C#, WinUI]
+  period: { start: 2022-01 }
+  status: maintained
+  featured: 3
+  icon: /icons/tfdow.jpg
+  links:
+    - { label: GitHub, url: https://github.com/ClementGre/ThreeFingerDragOnWindows }
+    - { label: Microsoft Store, url: https://apps.microsoft.com/detail/9msx91wqcm2v }
+
+- id: pdf4teachers
+  kind: project
+  title: PDF4Teachers
+  tagline: PDF grading app for teachers, ~1,000 monthly users since 2019
+  description: |
+    A productivity-focused PDF editor for teachers, designed to streamline grading with features like reusable annotations and numerical or skill-based scoring. My largest project, with 40K+ lines of code.
+  tags: [dev, desktop, open-source]
+  skills: [Java, JavaFX]
+  period: { start: 2019-09 }
+  status: maintained
+  featured: 4
+  icon: /icons/pdf4teachers.jpg
+  links:
+    - { label: Website, url: https://pdf4teachers.org }
+    - { label: GitHub, url: https://github.com/ClementGre/PDF4Teachers }
+
+- id: bepoleon-tkl
+  kind: project
+  title: Bépoléon TKL
+  tagline: A custom Bépo mechanical keyboard, from the PCB to the steel case
+  description: |
+    My first mechanical keyboard: a TKL build with a volume knob, USB hub, OLED screens and a fingerprint sensor. I designed the PCB, the 3D-printed base and the folded steel case, and wrote the firmware changes and a desktop companion app.
+  tags: [tinkering, hardware]
+  skills: [CAD, Steel cutting & bending, 3D printing, PCB design, Embedded C, QMK]
+  period: { start: 2023-10, end: 2023-12 }
+  status: done
+  featured: 5
+  story: 2024-08-bepoleon-tkl
+  icon: /icons/bepoleon.jpg
+  links:
+    - { label: Reddit post, url: https://www.reddit.com/r/MechanicalKeyboards/comments/1evd0b8/my_first_mechanical_keyboard_tkl_custom_build/ }
+    - { label: Firmware, url: https://github.com/ClementGre/qmk_firmware }
+    - { label: Desktop app, url: https://github.com/ClementGre/BepoleonDesktop }
+
+- id: onewheel
+  kind: project
+  title: Wooden Onewheel
+  tagline: A single-wheeled all-terrain board, built from wood and a custom battery
+  description: |
+    A single-wheeled all-terrain vehicle, handcrafted with wood, a custom spot-welded battery pack, and a dashboard powered by an STM32 microcontroller and a custom PCB. Equal parts engineering challenge and absurd fun.
+  tags: [tinkering, hardware]
+  skills: [Woodworking, Electronics, Spot welding, Arc welding, PCB routing, Embedded C]
+  period: { start: 2024-06, end: 2024-09 }
+  status: done
+  featured: 6
+  icon: /icons/onewheel.jpg
+  links:
+    - { label: Dashboard firmware, url: https://github.com/ClementGre/woodwheel-dashboard }
+
+- id: homelab
+  kind: project
+  title: Homelab
+  tagline: The self-hosted infrastructure I've been running since 2020
+  description: |
+    The servers and services I run for myself and my family: file sync, password manager, Git forge, photo library, media and monitoring, behind single sign-on. Stacks are deployed from Git with doco-cd, and backed up by nc-backup, a backup tool I built for files and Postgres, MariaDB, Redis and SQLite databases.
+  tags: [infra, self-hosted]
+  skills: [Docker, Traefik, Authelia, doco-cd, Restic, Grafana, Loki]
+  period: { start: 2020-01 }
+  status: maintained
+  links: []
+
+- id: insa-utils
+  kind: project
+  title: INSA Utils
+  tagline: Everyday tools for INSA Lyon students, by students
+  description: |
+    A collection of tools to simplify daily life at INSA: shared to-do lists, restaurant menus, collaborative link sharing, and more.
+  tags: [dev, web, open-source]
+  skills: [PHP]
+  period: { start: 2024-01, end: 2026-01 }
+  status: done
+  icon: /icons/insa-utils.jpg
+  links:
+    - { label: GitHub, url: https://github.com/ClementGre/insa-utils }
+    - { label: Website, url: https://insa-utils.fr }
+
+- id: monitor-internetless
+  kind: project
+  title: MonitorInternetless
+  tagline: Control and locate an Android phone by SMS, no internet needed
+  description: |
+    Send commands by SMS from any phone to locate, ring or manage your Android phone, even when it has no data connection.
+  tags: [dev, mobile, open-source]
+  skills: [Android, Java]
+  period: { start: 2020-01, end: 2022-01 }
+  status: archived
+  icon: /icons/monitorinternetless.jpg
+  links:
+    - { label: GitHub, url: https://github.com/ClementGre/Monitor-Internetless }
+
+- id: tntgun
+  kind: project
+  title: TntGun Minecraft Server
+  tagline: The Minecraft server I built and ran in middle school
+  description: |
+    A Minecraft server I built and ran in middle school, with a custom 20K+ line plugin: land protection, in-game economy, Discord and website sync, and more.
+  tags: [dev, game]
+  skills: [Java, Bukkit, MySQL, PHP, HTML]
+  period: { start: 2016-01, end: 2019-01 }
+  status: archived
+  icon: /icons/tntgun.jpg
+  links:
+    - { label: Plugin source, url: https://github.com/ClementGre/TntGun-V3.3 }
+    - { label: Website source, url: https://github.com/ClementGre/TntGun-V3.3-Website }
+    - { label: Video, url: https://www.youtube.com/watch?v=TlnMwqFfVYE }

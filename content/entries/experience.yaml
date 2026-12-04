@@ -1,0 +1,85 @@
+# Work, school and association experience. Same schema as projects.yaml (see modules/portfolio/schema.ts).
+# These are the entries shown on the timeline.
+
+- id: wavestone
+  kind: work
+  title: IT Consultant
+  org: Wavestone
+  tagline: Internship in LLM inference observability and IT service management
+  description: |
+    Benchmarked observability solutions for LLM inference and built a proof of concept (vLLM, GCP).
+    Worked with a major industrial client to harmonise IT service management across its regional IT departments.
+    This consulting experience taught me how large companies work: working with major clients, synthesising information, communicating clearly.
+  tags: [consulting]
+  skills: [Observability, vLLM, GCP, ITSM, Benchmarking]
+  period: { start: 2026-04, end: 2026-08 }
+  status: done
+  icon: /icons/wavestone.svg
+  links:
+    - { label: Wavestone, url: https://www.wavestone.com/ }
+
+- id: student-union
+  kind: association
+  title: IT Lead, Student Union IT Department (SIA)
+  org: BdE INSA Lyon
+  tagline: Led a team of 15 running the union's apps, used by 4,000 members
+  description: |
+    Divided cloud costs by 3 by migrating from managed Kubernetes to Docker, then ran that infrastructure for over a year.
+    Led a team of 15 people running the union's apps, used by 4,000 members.
+    Co-wrote the spec for insashop.fr, then trained and led its team of 6; it now runs stock management for 4 INSA shops, with online payment and delivery by post.
+    Set up a GitLab repo, CI/CD pipeline and hosting for each association website I onboarded, and paid down technical debt across the legacy apps (PHP, Django, React, Angular).
+  tags: [leadership, infra, web]
+  skills: [Docker, Kubernetes, GitLab CI, Django, System administration, Team management]
+  period: { start: 2024-10, end: 2026-03 }
+  status: done
+  icon: /icons/sia.svg
+  links:
+    - { label: SIA website, url: https://sia.asso-insa-lyon.fr }
+    - { label: insashop.fr, url: https://insashop.fr }
+
+- id: inria
+  kind: work
+  title: Rust Developer, HPC Scheduling
+  org: Inria (Datamove team)
+  tagline: Internship, rewrote the OAR3 scheduler core in Rust, up to 100× faster
+  description: |
+    Rewrote the core of the OAR3 cluster manager's Python scheduler in Rust, making scheduling up to 100× faster depending on the workload.
+    Exposed it to Python through a maturin entry point, so OAR3 can swap in the Rust scheduler without other changes.
+  tags: [research, open-source]
+  skills: [Rust, Python, HPC, maturin]
+  period: { start: 2025-06, end: 2025-09 }
+  status: done
+  icon: /icons/inria.svg
+  links:
+    - { label: Source code, url: https://github.com/oar-team/oar-scheduler-redox }
+    - { label: Datamove team, url: https://team.inria.fr/datamove/ }
+
+- id: insa-cs
+  kind: school
+  title: Computer Science Engineering
+  org: INSA Lyon
+  tagline: Engineering degree, computer science department, graduating in 2027
+  description: |
+    One of France's leading engineering schools, with a strong computer science department. Its generalist engineering program combines technical depth with team-driven projects.
+  tags: [school]
+  skills: [Software engineering, Networks, System programming, Compilers, Distributed infrastructures, Algorithms, DBMS]
+  period: { start: 2024-09, end: 2027-06 }
+  status: in-progress
+  icon: /icons/insal.jpg
+  links:
+    - { label: Department website, url: https://if.insa-lyon.fr/en }
+
+- id: insa-prep
+  kind: school
+  title: Initial Engineering Program
+  org: INSA Lyon
+  tagline: Two-year integrated preparatory program, top 10% of the class
+  description: |
+    Ranked in the top 10% of the class.
+  tags: [school]
+  skills: [Mathematics, Physics, Mechanics, CAD, Sustainability]
+  period: { start: 2022-09, end: 2024-06 }
+  status: done
+  icon: /icons/insal.jpg
+  links:
+    - { label: School website, url: https://www.insa-lyon.fr/en/ }

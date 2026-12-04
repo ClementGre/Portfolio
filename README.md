@@ -1,75 +1,54 @@
-# Nuxt Minimal Starter
+# Portfolio
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
-
-## Setup
-
-Make sure to install dependencies:
+Source of [clementgrennerat.com](https://clementgrennerat.com): Nuxt 4 + Nuxt Content, SSR in Docker (see `Dockerfile` and `.github/workflows/ci.yaml`).
 
 ```bash
-# npm
 npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
+npm run dev     # http://localhost:3000
+npm run build   # fails on invalid content
 ```
 
-## Development Server
+## Content
 
-Start the development server on `http://localhost:3000`:
+Everything lives in `content/`, and is validated at build time by `modules/portfolio` (unknown tags, types, statuses or entry ids fail the build).
 
-```bash
-# npm
-npm run dev
+- `config.yaml`: site info, colour palette, and the vocabularies: `statuses`, post `types` (with `inlinable`) and category `tags`.
+- `entries/*.yaml`: projects and experience, one shared schema (`modules/portfolio/schema.ts`).
+  - `kind: project` entries show under `/projects/<id>`, the others under `/experience/<id>` and on the timeline.
+  - `featured: <n>` puts a project on the home page, in that order.
+  - `story: <post folder>` inlines that post on the entry page (its type must be `inlinable`, and it must list the entry).
+  - `tags` are categories from `config.yaml`; `skills` is a free list (technologies, maker skills).
+- `posts/<YYYY-MM-slug>/index.md`: one folder per post, with its pictures and short clips next to it.
 
-# pnpm
-pnpm dev
+### Post frontmatter
 
-# yarn
-yarn dev
-
-# bun
-bun run dev
+```yaml
+title: Why I built Archypix
+date: 2024-09-01          # when it happened
+written: 2026-12-10       # optional: when it was written; shown as a retrospective if much later
+type: story               # a key of `types` in config.yaml
+entries: [archypix]       # zero or more entry ids
+tags: [dev, self-hosted]
+summary: One or two sentences for cards and RSS.
+cover: ./cover.jpg        # optional: shown on cards and link previews, not on the post page
+lang: en
+visibility: public        # reserved for private posts later
 ```
 
-## Production
+### In Markdown
 
-Build the application for production:
+```md
+![Alt text](./picture.jpg "Optional caption")
 
-```bash
-# npm
-npm run build
+::gallery
+![PCB](./pcb.jpg)
+![Case](./case.jpg)
+::
 
-# pnpm
-pnpm build
+::you-tube{id="TlnMwqFfVYE" title="Server tour"}
+::
 
-# yarn
-yarn build
-
-# bun
-bun run build
+:video-clip{src="./clip.mp4" title="First ride"}
 ```
 
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+Emoji work both as characters (🎹) and as shortcodes (`:tada:`).
