@@ -30,7 +30,7 @@ export default defineNuxtConfig({
   },
 
   icon: {
-    serverBundle: { collections: ['ph', 'simple-icons'] },
+    serverBundle: { collections: ['ph', 'simple-icons', 'fa7-brands', 'fa7-solid'] },
   },
 
   nitro: {

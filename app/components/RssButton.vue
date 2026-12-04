@@ -2,7 +2,7 @@
 // Copies the feed URL instead of opening raw XML, and says so in a small bubble.
 // If the browser refuses to copy, the bubble shows the link, selected, to copy by hand.
 // Stays a real link: without JavaScript, or with a modifier key, it opens the feed.
-defineProps<{ iconOnly?: boolean }>()
+const props = withDefaults(defineProps<{ iconOnly?: boolean, icon?: string }>(), { icon: 'ph:rss-simple-bold' })
 const { site } = usePortfolio()
 const url = `${site.url}/rss.xml`
 const state = ref<'idle' | 'copied' | 'manual'>('idle')
@@ -60,7 +60,7 @@ onBeforeUnmount(() => {
 
 <template>
   <a href="/rss.xml" class="rss" :class="{ 'icon-only': iconOnly }" title="Copy the RSS feed link" :aria-label="iconOnly ? 'Copy the RSS feed link' : undefined" @click="copy">
-    <Icon :name="state === 'copied' ? 'ph:check-bold' : 'ph:rss-simple-bold'" class="icon"/>
+    <Icon :name="state === 'copied' ? 'ph:check-bold' : props.icon" class="icon"/>
     <span v-if="!iconOnly" class="label">{{ state === 'copied' ? 'Copied' : 'RSS' }}</span>
     <Transition name="bubble">
       <span v-if="state === 'copied'" class="bubble" role="status">Feed link copied, paste it in your reader</span>

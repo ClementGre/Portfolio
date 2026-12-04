@@ -1,7 +1,8 @@
 <script setup lang="ts">
 // Opens a small dialog with my email address, a copy button and a mail link.
 // The address is not in the page: it is decoded from site.emailKey when the dialog opens.
-const props = withDefaults(defineProps<{ variant?: 'button' | 'inline' | 'icon', label?: string }>(), {
+const props = withDefaults(defineProps<{ variant?: 'button' | 'inline' | 'icon', label?: string, icon?: string }>(), {
+  icon: 'ph:envelope-simple',
   variant: 'button',
   label: 'Email',
 })
@@ -52,7 +53,7 @@ onBeforeUnmount(() => clearTimeout(timer))
 
 <template>
   <button v-if="site.emailKey" type="button" class="contact" :class="variant" :aria-label="variant === 'icon' ? label : undefined" :title="variant === 'icon' ? label : undefined" @click="open">
-    <Icon v-if="variant !== 'inline'" name="ph:envelope-simple" class="icon"/>
+    <Icon v-if="variant !== 'inline'" :name="props.icon" class="icon"/>
     <span v-if="variant !== 'icon'">{{ props.label }}</span>
   </button>
   <!-- A modal <dialog> opens in the browser's top layer, so it needs no teleport -->
