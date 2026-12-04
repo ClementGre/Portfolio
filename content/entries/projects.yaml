@@ -13,6 +13,7 @@
   period: { start: 2026-01 }
   status: in-progress
   featured: 1
+  story: 2026-12-kurobar-story
   icon: /icons/kurobar.svg
   links:
     - { label: Website, url: https://kurobar.app }
