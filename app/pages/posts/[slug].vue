@@ -23,15 +23,34 @@ const index = computed(() => posts.value.findIndex(x => x.path === p.path))
 const newer = computed(() => index.value > 0 ? posts.value[index.value - 1] : undefined)
 const older = computed(() => index.value >= 0 ? posts.value[index.value + 1] : undefined)
 
+const description = p.summary ?? p.description
+const image = cover && (cover.startsWith('/') ? `${site.url}${cover}` : cover)
 useSeoMeta({
   title: p.title,
   ogTitle: p.title,
-  description: p.summary,
-  ogDescription: p.summary,
+  description,
+  ogDescription: description,
   ogType: 'article',
-  ogImage: cover ? `${site.url}${cover}` : undefined,
+  ogImage: image,
+  twitterCard: image ? 'summary_large_image' : 'summary',
   articlePublishedTime: toDate(p.date).toISOString(),
+  articleModifiedTime: p.written ? toDate(p.written).toISOString() : undefined,
+  articleAuthor: [site.name],
+  articleTag: p.tags,
 })
+useHead({ script: [{ type: 'application/ld+json', innerHTML: JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  'headline': p.title,
+  'description': description,
+  'image': image,
+  'datePublished': toDate(p.date).toISOString().slice(0, 10),
+  'dateModified': p.written ? toDate(p.written).toISOString().slice(0, 10) : undefined,
+  'inLanguage': p.lang,
+  'url': `${site.url}${p.path}`,
+  'author': { '@type': 'Person', 'name': site.name, 'url': site.url },
+  'about': linked.map(e => e.title),
+}) }] })
 </script>
 
 <template>

@@ -4,6 +4,16 @@ const { data: posts } = await usePosts()
 const latest = computed(() => posts.value.slice(0, 3))
 
 useSeoMeta({ title: site.name, ogTitle: site.name })
+// Tells search engines who the site is about, and links the profiles to it
+useHead({ script: [{ type: 'application/ld+json', innerHTML: JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  'name': site.name,
+  'url': site.url,
+  'description': site.description,
+  'jobTitle': site.headline[0],
+  'sameAs': [site.links.github, site.links.linkedin].filter(Boolean),
+}) }] })
 </script>
 
 <template>

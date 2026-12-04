@@ -2,7 +2,7 @@
 // Page of a project or an experience: its header, its description, its inlined story, then its other posts.
 const props = defineProps<{ kind: 'project' | 'experience' }>()
 const route = useRoute()
-const { entryById, entryColor, hueStyle, type } = usePortfolio()
+const { site, entryById, entryColor, hueStyle, type } = usePortfolio()
 
 const id = String(route.params.id)
 const item = entryById(id)
@@ -18,7 +18,19 @@ provide('postPath', story.value?.path)
 
 const paragraphs = item.description.split('\n').filter(Boolean)
 
-useSeoMeta({ title: item.title, ogTitle: item.title, description: item.tagline, ogDescription: item.tagline })
+// The link preview uses the story's cover, or else the cover of the latest post about this entry,
+// or else the entry's icon as a small square (link previews don't show SVG)
+const cover = [story.value, ...related.value].map(p => p && resolvePostMedia(p.cover, p.path)).find(Boolean)
+const icon = item.icon && !item.icon.endsWith('.svg') ? item.icon : undefined
+const image = cover ?? icon
+useSeoMeta({
+  title: item.title,
+  ogTitle: item.title,
+  description: item.tagline,
+  ogDescription: item.tagline,
+  ogImage: image && (image.startsWith('/') ? `${site.url}${image}` : image),
+  twitterCard: cover ? 'summary_large_image' : 'summary',
+})
 </script>
 
 <template>

@@ -54,7 +54,7 @@ export default defineNuxtModule({
       nitro.prerender ||= {}
       nitro.prerender.routes = [
         ...(nitro.prerender.routes || []),
-        '/', '/projects', '/posts', '/about', '/rss.xml',
+        '/', '/projects', '/posts', '/about', '/rss.xml', '/sitemap.xml', '/robots.txt',
         ...data.entries.filter(e => e.visibility === 'public').map(entryPath),
         ...data.posts.map(p => `/posts/${p}`),
       ]
