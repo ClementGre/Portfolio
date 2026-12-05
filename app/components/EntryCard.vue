@@ -54,10 +54,10 @@ const st = computed(() => status(props.item.status))
     width 3rem
     height 3rem
     border-radius .4rem
-    object-fit cover
-    background var(--c-bg)
+    object-fit contain
 
   .img-placeholder
+    background var(--c-bg)
     display flex
     align-items center
     justify-content center

@@ -44,10 +44,11 @@ const linkIcon = (url: string) =>
 .icon
   width 4.5rem
   height 4.5rem
+  flex-shrink 0
   border-radius .6rem
-  object-fit cover
-  box-shadow 0 2px .6rem hsla(0, 0%, 0%, .1)
-  background white
+  // Icons that aren't square or opaque keep their shape, and the shadow follows it
+  object-fit contain
+  filter unquote('drop-shadow(0 2px .3rem hsla(0, 0%, 0%, .12))')
 
 .org
   margin 0
