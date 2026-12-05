@@ -30,6 +30,7 @@
   status: in-progress
   featured: 2
   icon: /icons/archypix.svg
+  story: 2026-12-archypix-story
   links:
     - { label: GitHub, url: https://github.com/ClementGre/Archypix }
     - { label: Website, url: https://archypix.com }

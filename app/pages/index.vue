@@ -25,12 +25,13 @@ useHead({ script: [{ type: 'application/ld+json', innerHTML: JSON.stringify({
       <div class="about" :data-reveal="0.1">
         <p>
           I’m a final-year computer science engineering student at <b>INSA Lyon</b>, graduating in 2027.
-          I’ve been coding since 2016 and running infrastructure since 2020, and I build products <b>end to end</b>,
-          from the interface to the infrastructure behind it. Some of them are used by <b>thousands of people</b>.
+          I’ve been coding since 2016 and running infrastructure since 2020.
+          I build and run products <b>end to end</b>.
+          Some of them are used by <b>thousands of people</b>.
         </p>
         <p>
-          When I’m not behind a keyboard, I’m usually building one, or something else with wood, steel and electronics.
-          This site is where I write about all of it, in more depth than a CV allows.
+          When I’m not behind a keyboard, I’m usually building something with wood, steel and electronics.
+          This site is where I write about all of it.
         </p>
       </div>
       <div class="links" :data-reveal="0.2">

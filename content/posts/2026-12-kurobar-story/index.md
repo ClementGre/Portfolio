@@ -1,6 +1,6 @@
 ---
 title: I built KuroBar, my own macOS menu bar
-date: 2026-12-03
+date: 2026-11-26
 type: story
 entries: [kurobar]
 tags: [dev, macos]
