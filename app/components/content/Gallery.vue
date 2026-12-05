@@ -5,25 +5,13 @@
 // ::
 // Lays its pictures out in justified rows, about three per row, each keeping its own ratio:
 // a picture grows in proportion to its ratio, so every picture of a row gets the same height.
-// A gallery with a single picture puts its caption beside it. Click a picture to view it full size.
-const open = ref<string>()
-const onClick = (e: MouseEvent) => {
-  const img = (e.target as HTMLElement).closest('img')
-  if (img) open.value = img.currentSrc || img.src
-}
+// A gallery with a single picture puts its caption beside it. Each picture opens full size on click (ProseImg).
 </script>
 
 <template>
-  <div class="gallery" @click="onClick">
+  <div class="gallery">
     <slot/>
   </div>
-  <Teleport to="body">
-    <Transition name="fade">
-      <div v-if="open" class="lightbox" @click="open = undefined">
-        <img :src="open" alt="">
-      </div>
-    </Transition>
-  </Teleport>
 </template>
 
 <style scoped lang="stylus">
@@ -50,7 +38,6 @@ const onClick = (e: MouseEvent) => {
     height auto
     aspect-ratio var(--ratio, 4 / 3)
     object-fit cover
-    cursor zoom-in
 
 // One picture: caption beside it, picture up to two thirds of the width
 .gallery:not(:has(figure ~ figure, img ~ img, p ~ p)) :deep(.prose-figure)
@@ -68,25 +55,4 @@ const onClick = (e: MouseEvent) => {
     grid-template-columns 1fr
     gap 0
 
-.lightbox
-  position fixed
-  inset 0
-  z-index 100
-  background unquote('oklch(0.2 0.02 175 / .88)')
-  display flex
-  align-items center
-  justify-content center
-  padding 2rem
-  cursor zoom-out
-
-  img
-    max-width 100%
-    max-height 100%
-    border-radius .4rem
-
-.fade-enter-active, .fade-leave-active
-  transition opacity .2s ease
-
-.fade-enter-from, .fade-leave-to
-  opacity 0
 </style>
