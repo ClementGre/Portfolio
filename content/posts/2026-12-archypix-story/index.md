@@ -77,6 +77,8 @@ But the bigger change is decentralization. I wanted Archypix to scale infinitely
 
 My federation protocol is inspired by [Matrix](https://matrix.org/)'s. Users are written `@username:domain.com`, and a [WebFinger](https://webfinger.net/)-like protocol resolves `domain.com` to the Archypix backend that actually handles a given user.
 
+![Archypix federation: example.com runs a resolver in front of two backends, while other.org runs a single backend that resolves its own users](./federation.svg "Alice, on example.com, shares with Bob, on other.org: the app asks the resolver where Alice lives (1) and talks to her backend (2), which finds Bob's backend (3) and shares with it (4)")
+
 ## 5. June 2026: building it with Claude Code
 
 In June 2026, I subscribed to Claude Pro and started building Archypix with [Claude Code](https://claude.com/product/claude-code). This is what is finally getting me to v1.0, coming very soon, in December 2026.
