@@ -47,7 +47,6 @@ export const postSchema = z.object({
   written: z.union([z.date(), z.string().regex(/^\d{4}-\d{2}-\d{2}$/)]).optional(),
   type: z.string(),
   entries: z.array(z.string()).default([]),
-  tags: z.array(z.string()).default([]),
   summary: z.string().optional(),
   cover: z.string().optional(),
   lang: z.string().default('en'),

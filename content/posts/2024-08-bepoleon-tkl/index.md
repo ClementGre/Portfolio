@@ -3,7 +3,6 @@ title: "My first mechanical keyboard: TKL custom build with volume knob, USB hub
 date: 2024-08-18
 type: story
 entries: [bepoleon-tkl]
-tags: [tinkering, hardware]
 summary: A Bépo TKL keyboard I designed and built over three months, PCB included, with a volume knob, OLED screens, a USB hub and a fingerprint sensor.
 cover: ./bepoleon-2.webp
 lang: en

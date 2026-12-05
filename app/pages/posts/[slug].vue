@@ -37,7 +37,6 @@ useSeoMeta({
   articlePublishedTime: toDate(p.date).toISOString(),
   articleModifiedTime: p.written ? toDate(p.written).toISOString() : undefined,
   articleAuthor: [site.name],
-  articleTag: p.tags,
 })
 useHead({ script: [{ type: 'application/ld+json', innerHTML: JSON.stringify({
   '@context': 'https://schema.org',

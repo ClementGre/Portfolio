@@ -1,6 +1,6 @@
 import { defineCollection, defineContentConfig, z } from '@nuxt/content'
 
-// Mirrors postSchema in modules/portfolio/schema.ts, which also cross-checks types, tags and entries.
+// Mirrors postSchema in modules/portfolio/schema.ts, which also cross-checks types and entries.
 export default defineContentConfig({
   collections: {
     posts: defineCollection({
@@ -11,7 +11,6 @@ export default defineContentConfig({
         written: z.date().optional(),
         type: z.string(),
         entries: z.array(z.string()).default([]),
-        tags: z.array(z.string()).default([]),
         summary: z.string().optional(),
         cover: z.string().optional(),
         lang: z.string().default('en'),

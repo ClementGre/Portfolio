@@ -3,7 +3,6 @@ title: I built KuroBar, my own macOS menu bar
 date: 2026-11-26
 type: story
 entries: [kurobar]
-tags: [dev, macos]
 summary: After pushing SketchyBar as far as it could go, I built my own menu bar in Swift, a language I learned along the way.
 cover: /media/posts/2026-11-kurobar-announcement/kurobar-poster.webp
 lang: en

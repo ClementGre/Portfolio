@@ -10,13 +10,12 @@ export interface PostMeta {
   written?: string | Date
   type: string
   entries: string[]
-  tags: string[]
   summary?: string
   cover?: string
   visibility: 'public' | 'private'
 }
 
-export const POST_LIST_FIELDS = ['path', 'title', 'date', 'written', 'type', 'entries', 'tags', 'summary', 'cover', 'visibility'] as const
+export const POST_LIST_FIELDS = ['path', 'title', 'date', 'written', 'type', 'entries', 'summary', 'cover', 'visibility'] as const
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 

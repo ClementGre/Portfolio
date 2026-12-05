@@ -3,7 +3,6 @@ title: "Four years, three rebuilds: how Archypix is finally reaching v1.0"
 date: 2026-12-05
 type: retrospective
 entries: [archypix]
-tags: [dev, self-hosted, web, open-source]
 summary: Archypix is a piece of software I dreamt about for years. I rebuilt it three times, each time with new ambitions, so high that it took me four years to reach v1.0, coming in December 2026.
 cover: /media/posts/2026-08-archypix-release/archypix-1.webp
 lang: en

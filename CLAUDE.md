@@ -35,8 +35,7 @@ public/                   favicon, fonts, entry icons, resume.pdf
    date: 2026-12-05         # when it happened
    written: 2026-12-10      # optional, when it was written; a much later date shows it as a retrospective
    type: story              # a key of `types` in config.yaml: story, retrospective, announcement, update, note
-   entries: [archypix]      # the projects or experience it is about
-   tags: [dev, self-hosted] # keys of `tags` in config.yaml
+   entries: [archypix]      # the projects or experience it is about; posts have no tags of their own
    summary: One or two sentences, for cards, RSS and link previews.
    cover: ./cover.png       # optional, for cards and link previews; may be /media/posts/<other post>/<file>
    lang: en
@@ -56,7 +55,7 @@ I write my stories and posts myself, in English, which is not my first language.
 - **Keep the facts.** Never change dates, numbers, names or technical claims. If one looks wrong, ask me.
 - **Link to the rest of the site.** When I mention something that has a page here (an internship, a school, the student union, the homelab, another project or post), link to it. Link each external tool or site once, at its first mention, and check the links point to the right place.
 - **No links in headings.** Headings are already anchor links: move a heading's link into the text below it.
-- **Check the frontmatter.** Title, summary, cover, type, entries and tags must be valid and match the post. Picture alt texts and captions get the same proofreading.
+- **Check the frontmatter.** Title, summary, cover, type and entries must be valid and match the post. Picture alt texts and captions get the same proofreading.
 - **Then give feedback separately.** After the fixes, tell me what works in the story and what could make it stronger (missing pictures, an abrupt ending, a title that doesn't match the content), as suggestions I decide on, not as edits.
 
 ## Maintaining the code

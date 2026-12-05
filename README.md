@@ -27,8 +27,7 @@ title: Why I built Archypix
 date: 2024-09-01          # when it happened
 written: 2026-12-10       # optional: when it was written; shown as a retrospective if much later
 type: story               # a key of `types` in config.yaml
-entries: [archypix]       # zero or more entry ids
-tags: [dev, self-hosted]
+entries: [archypix]       # zero or more entry ids; posts have no tags, their entries do
 summary: One or two sentences for cards and RSS.
 cover: ./cover.jpg        # optional: shown on cards and link previews, not on the post page
 lang: en

@@ -3,7 +3,6 @@ title: "KuroBar: make the notch disappear and get more room in the menu bar"
 date: 2026-11-04
 type: announcement
 entries: [kurobar]
-tags: [dev, macos]
 summary: KuroBar replaces the macOS menu bar with one that is black and exactly the notch's height, so the notch blends in. Waitlist open.
 cover: ./kurobar-poster.webp
 lang: en

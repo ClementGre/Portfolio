@@ -181,7 +181,6 @@ function loadAndValidate(contentDir: string) {
     posts.push(folder)
     postTypes.set(folder, post)
     if (!(post.type in config.types)) errors.push(`posts/${folder}: unknown type "${post.type}"`)
-    post.tags.filter(t => !(t in config.tags)).forEach(t => errors.push(`posts/${folder}: unknown tag "${t}"`))
     post.entries.filter(id => !ids.has(id)).forEach(id => errors.push(`posts/${folder}: unknown entry "${id}"`))
   }
 

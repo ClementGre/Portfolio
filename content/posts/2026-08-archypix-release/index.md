@@ -3,7 +3,6 @@ title: "Archypix: tag-based self-hosted photo library with rule-based auto-taggi
 date: 2026-08-01
 type: announcement
 entries: [archypix]
-tags: [dev, self-hosted, open-source]
 summary: First public release of Archypix, a photo library where everything is organised by tags, synced over WebDAV and shared across instances.
 cover: ./archypix-1.webp
 lang: en
