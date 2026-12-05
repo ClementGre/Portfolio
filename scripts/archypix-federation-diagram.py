@@ -60,22 +60,22 @@ for name, c in [('grey', grey), ('pink', pink['c']), ('pinkmid', pink['mid']), (
 add('</defs>')
 
 # Client, outside both domains
-add(f'<rect x="330" y="16" width="240" height="48" rx="24" fill="{white}" stroke="{grey}" stroke-width="1.5"/>')
-text(450, 45, 'Web app · WebDAV client', 15, 700, ink)
+add(f'<rect x="320" y="16" width="240" height="48" rx="24" fill="{white}" stroke="{grey}" stroke-width="1.5"/>')
+text(440, 45, 'Web app / WebDAV client', 15, 700, ink)
 
 # archypix.com: a resolver in front of two backends
 add(f'<rect x="110" y="196" width="260" height="72" rx="10" fill="{white}" stroke="{pink["mid"]}" stroke-width="1.5"/>')
 text(240, 226, 'Resolver', 17, 700, pink['darker'])
 text(240, 250, 'archypix.com/archypix-resolver', 13.5, fill=pink['c'], mono=True)
-box(40, 400, 210, 110, 'Backend 1', 'b1.archypix.com', '@dave · @erin', pink)
+box(40, 400, 210, 110, 'Backend 1', 'b1.archypix.com', '@dave / @erin', pink)
 box(360, 400, 220, 110, 'Backend 2', 'b2.archypix.com', '@alice', pink)
 
 # 1. The app asks the resolver which backend holds Alice
-add(f'<path d="M382 64L291 193" stroke="{grey}" stroke-width="1.8" fill="none" marker-end="url(#a-grey)"/>')
-label(352, 130, '1', ['where is', '@alice:archypix.com?'], grey)
+add(f'<path d="M352 64L322 193" stroke="{grey}" stroke-width="1.8" fill="none" marker-end="url(#a-grey)"/>')
+label(346, 130, '1', ['where is', '@alice:archypix.com?'], grey)
 # 2. Then talks to that backend directly
-add(f'<path d="M520 64V397" stroke="{grey}" stroke-width="1.8" fill="none" marker-end="url(#a-grey)"/>')
-label(528, 300, '2', ['REST,', 'WebDAV'], grey)
+add(f'<path d="M532 64V397" stroke="{grey}" stroke-width="1.8" fill="none" marker-end="url(#a-grey)"/>')
+label(442, 300, '2', ['REST,', 'WebDAV'], grey)
 
 # Backends register with the resolver, and look users up through it
 add(f'<path d="M145 400L200 271" stroke="{pink["mid"]}" stroke-width="1.6" fill="none" marker-end="url(#a-pinkmid)"/>')
