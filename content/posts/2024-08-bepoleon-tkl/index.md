@@ -14,13 +14,13 @@ I'm French and wanted to build a Bépo mechanical keyboard (the French equivalen
 
 ![The finished Bépo TKL keyboard with its Napoleonic keycaps](./bepoleon-overall.webp "The finished keyboard")
 
-I used the KAT Napoleonic keycap set and Akko Lavender Purple Pro Switches.
+I used the [KAT Napoleonic](https://nopunin10did.com/kat-napoleonic/) keycap set and [Akko Lavender Purple Pro](https://en.akkogear.com/product/akko-v3-lavender-purple-pro-switch-45pcs/) Switches.
 
 The build features a 3D-printed PETG base, with a 1.5mm thick steel sheet that was laser-cut and folded using a press brake at my school. The plate is a 1.5mm epoxy sheet, gasket-mounted between the PETG base and the steel sheet.
 
 ::gallery
 ![The top steel sheet after laser cutting and folding](./bepoleon-top-folded-steel-sheet.webp "The top steel sheet, laser-cut and folded")
-![The folded top steel sheet with a soldered rod](./bepoleon-folded-sheet-with-soldered-rod.webp "Top folded steel sheet with a soldered rod to keep it with the base without screws in the middle")
+![The folded top steel sheet with a soldered rod](./bepoleon-folded-sheet-with-soldered-rod.webp "Top folded steel sheet with two soldered rods to keep it with the base without screws in the middle")
 ::
 
 ::gallery
@@ -44,7 +44,7 @@ For the horizontal encoder, I used two mouse encoders mounted on a 3D-printed pi
 
 ![The horizontal volume knob next to the Napoleonic keycaps](./bepoleon-volume-knob-keycaps.webp "The horizontal volume knob and the KAT Napoleonic keycaps")
 
-![Rear view of the keyboard](./bepoleon-rear-view.webp "Rear view")
+![Rear view of the keyboard](./bepoleon-rear-view.webp "Rear view with the USB hub and the two OLED screens")
 
 The total cost was €353.43, with the keycaps alone accounting for €180.
 
