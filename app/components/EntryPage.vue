@@ -16,6 +16,16 @@ const { data: story } = await useAsyncData(`story:${id}`, () =>
   item.story ? queryCollection('posts').path(`/posts/${item.story}`).first() : Promise.resolve(null))
 provide('postPath', story.value?.path)
 
+// A long story starts folded, so the posts below stay within reach.
+// Folding only applies with JavaScript (html.js), since unfolding needs it.
+const countWords = (node: unknown): number => typeof node === 'string'
+  ? node.split(/\s+/).filter(Boolean).length
+  : Array.isArray(node) ? node.reduce((n, child) => n + countWords(child), 0) : 0
+const words = computed(() => countWords((story.value?.body as { value?: unknown } | undefined)?.value))
+const foldable = computed(() => words.value > 700)
+const unfolded = ref(false)
+const minutes = computed(() => Math.max(1, Math.round(words.value / 220)))
+
 const paragraphs = item.description.split('\n').filter(Boolean)
 
 // The link preview uses the story's cover, or else the cover of the latest post about this entry,
@@ -63,7 +73,14 @@ useSeoMeta({
             <NuxtLink :to="story.path" class="permalink"><Icon name="ph:link-simple"/> Read as a post</NuxtLink>
           </p>
         </div>
-        <ContentRenderer :value="story" class="prose"/>
+        <div class="story-body" :class="{ folded: foldable && !unfolded }">
+          <ContentRenderer :value="story" class="prose"/>
+        </div>
+        <div v-if="foldable && !unfolded" class="unfold">
+          <button type="button" class="unfold-button" @click="unfolded = true">
+            Read the whole story <span class="minutes">· {{ minutes }} min</span><Icon name="ph:caret-down-bold"/>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -136,6 +153,36 @@ useSeoMeta({
 
     &:hover
       text-decoration underline
+
+.story-body
+  position relative
+
+// Folding itself is in main.styl: it depends on html.js, which scoped styles can't target
+.unfold
+  display none
+  justify-content center
+  margin-top -1rem
+
+.unfold-button
+  font inherit
+  font-size .95rem
+  display inline-flex
+  align-items center
+  gap .4rem
+  padding .55rem 1rem
+  border none
+  border-radius 2rem
+  cursor pointer
+  background var(--c-lighter)
+  color var(--c-darker)
+  transition background-color .15s ease, transform .15s ease
+
+  .minutes
+    color var(--c)
+
+  &:hover
+    background var(--c-light)
+    transform translateY(1px)
 
 .posts
   display flex

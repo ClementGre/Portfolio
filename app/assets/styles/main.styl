@@ -248,3 +248,12 @@ html.js .timeline-item:not(.revealed) .piece
     max-width 100%
     height auto
     border-radius .5rem
+
+// A long story inlined on its project page starts folded (EntryPage.vue); only with JavaScript, which unfolds it
+html.js .story-body.folded
+  max-height 34rem
+  overflow hidden
+  mask-image linear-gradient(to bottom, black 55%, transparent)
+
+html.js .unfold
+  display flex
