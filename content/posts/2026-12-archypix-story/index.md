@@ -83,6 +83,12 @@ In June 2026, I subscribed to Claude Pro and started building Archypix with [Cla
 
 At first, I worked a lot on the groundwork: the instance configuration framework, the routine framework, the controller/service/repository layers, etc. Even with LLMs, this took time, but within two months I had a production app running on my [homelab](/projects/homelab), with all the basic features working and a two-instance federation, just to prove it could be done. That was a success. AI made my dream possible, and it took 120k lines of code.
 
-I kept improving Archypix, [released it publicly](/posts/2026-08-archypix-release) in August, and carried on until v1.0. Without realizing it, I had switched from developer to architect and product owner. I decided how to lay out my routine framework, and how to handle app configuration in my config system. I was the one choosing to drop the idempotency key on my jobs table, and to make the jobs themselves idempotent instead.
+I kept improving Archypix, [released it publicly](/posts/2026-08-archypix-release) in August, and carried on until v1.0.
 
-And this was my position from the start: I had the ideas and the technical solutions in mind, I was just missing the time for such an enormous project.
+![The Archypix web app at v1.0](./archypix-v1.png "Archypix v1.0, the full-featured web app")
+
+Without realizing it, I had switched from developer to architect and product owner. I decided how to lay out my routine framework, and how to handle app configuration in my config system. I was the one choosing to drop the idempotency key on my jobs table, and to make the jobs themselves idempotent instead. And this was my position from the start: I had the ideas and the technical solutions in mind, I was just missing the time for such an enormous project.
+
+Today, v1.0 supports custom tagging rules, ML grouping (faces, kind, geotemporal clustering), the complete hierarchy mechanism, cross-instance sharing and public share links. It also has EXIF editing tools, including batch edits and quick GPS fixes with interpolation.
+
+If you want to try it, check out [archypix.com](https://archypix.com), or self-host it from the [GitHub repository](https://github.com/ClementGre/Archypix)!
