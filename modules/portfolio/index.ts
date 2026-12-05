@@ -1,5 +1,5 @@
-import { existsSync, readdirSync, readFileSync, rmSync, statSync, watch } from 'node:fs'
-import { join } from 'node:path'
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, watch, writeFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
 import { addTemplate, addTypeTemplate, defineNuxtModule, updateTemplates, useLogger } from '@nuxt/kit'
 import { imageSize } from 'image-size'
 import { parse } from 'yaml'
@@ -17,6 +17,7 @@ export default defineNuxtModule({
     const logger = useLogger('portfolio')
     const contentDir = join(nuxt.options.rootDir, 'content')
     const postsDir = join(contentDir, 'posts')
+    const webpDir = join(nuxt.options.buildDir, 'media-webp')
 
     let data = load()
 
@@ -27,13 +28,14 @@ export default defineNuxtModule({
         if (nuxt.options.dev) logger.error(message)
         else throw new Error(message)
       }
-      return { config, entries, posts, mediaSizes: mediaSizes(postsDir), readingMinutes: readingMinutes(postsDir) }
+      const optimized = nuxt.options.dev ? {} : webpTargets(postsDir)
+      return { config, entries, posts, mediaSizes: mediaSizes(postsDir, optimized), mediaFiles: optimized, readingMinutes: readingMinutes(postsDir) }
     }
 
     addTemplate({
       filename: 'portfolio-data.mjs',
       write: true,
-      getContents: () => `export default ${JSON.stringify({ config: hideEmail(data.config), entries: data.entries, mediaSizes: data.mediaSizes, readingMinutes: data.readingMinutes })}`,
+      getContents: () => `export default ${JSON.stringify({ config: hideEmail(data.config), entries: data.entries, mediaSizes: data.mediaSizes, mediaFiles: data.mediaFiles, readingMinutes: data.readingMinutes })}`,
     })
     addTypeTemplate({
       filename: 'types/portfolio-data.d.ts',
@@ -42,6 +44,7 @@ export default defineNuxtModule({
     config: import('${join(nuxt.options.rootDir, 'modules/portfolio/schema')}').PortfolioConfig
     entries: import('${join(nuxt.options.rootDir, 'modules/portfolio/schema')}').Entry[]
     mediaSizes: Record<string, [number, number]>
+    mediaFiles: Record<string, string>
     readingMinutes: Record<string, number>
   }
   export default data
@@ -54,6 +57,7 @@ export default defineNuxtModule({
       nitro.alias = { ...nitro.alias, '#portfolio': dataPath }
       nitro.publicAssets ||= []
       nitro.publicAssets.push({ dir: postsDir, baseURL: '/media/posts', maxAge: 60 * 60 * 24 * 7 })
+      if (!nuxt.options.dev) nitro.publicAssets.push({ dir: webpDir, baseURL: '/media/posts', maxAge: 60 * 60 * 24 * 7 })
       nitro.prerender ||= {}
       nitro.prerender.routes = [
         ...(nitro.prerender.routes || []),
@@ -63,13 +67,20 @@ export default defineNuxtModule({
       ]
     })
 
-    // Only a post's media is public: drop the Markdown sources from the served copy
+    // When building, pictures are converted to WebP before Nitro lists the public files,
+    // and served next to the post's other media; the pages already point to the WebP files.
+    nuxt.hook('nitro:build:before', () => convertToWebp(postsDir, webpDir, data.mediaFiles, logger))
+
+    // Only a post's media is public: drop the Markdown sources, and the pictures that were
+    // converted, from the served copy
     nuxt.hook('nitro:init', (nitro) => {
       nitro.hooks.hook('compiled', () => {
         const media = join(nitro.options.output.publicDir, 'media/posts')
         for (const folder of existsSync(media) ? readdirSync(media) : [])
           for (const file of readdirSync(join(media, folder)).filter(f => f.endsWith('.md')))
             rmSync(join(media, folder, file))
+        for (const from of Object.keys(data.mediaFiles))
+          rmSync(join(media, from.replace(/^\/media\/posts\//, '')), { force: true })
       })
     })
 
@@ -185,8 +196,9 @@ function loadAndValidate(contentDir: string) {
 }
 
 // Width and height of every picture next to a post, by served path, so pages can reserve
-// their space and galleries can lay pictures out by aspect ratio before they load
-function mediaSizes(postsDir: string) {
+// their space and galleries can lay pictures out by aspect ratio before they load.
+// Converted pictures are listed under their WebP path too, at their resized size.
+function mediaSizes(postsDir: string, optimized: Record<string, string>) {
   const sizes: Record<string, [number, number]> = {}
   for (const folder of existsSync(postsDir) ? readdirSync(postsDir) : []) {
     const dir = join(postsDir, folder)
@@ -194,12 +206,64 @@ function mediaSizes(postsDir: string) {
     for (const file of readdirSync(dir).filter(f => /\.(png|jpe?g|webp|gif|avif)$/i.test(f))) {
       try {
         const { width, height, orientation } = imageSize(readFileSync(join(dir, file)))
-        if (width && height) sizes[`/media/posts/${folder}/${file}`] = orientation && orientation >= 5 ? [height, width] : [width, height]
+        if (!width || !height) continue
+        const size: [number, number] = orientation && orientation >= 5 ? [height, width] : [width, height]
+        const path = `/media/posts/${folder}/${file}`
+        sizes[path] = size
+        const webp = optimized[path]
+        if (webp) sizes[webp] = size[0] > WEBP_MAX_WIDTH ? [WEBP_MAX_WIDTH, Math.round(size[1] * WEBP_MAX_WIDTH / size[0])] : size
       }
       catch {}
     }
   }
   return sizes
+}
+
+// Pictures wider than this are scaled down: enough for a full-screen view on a high-density screen
+const WEBP_MAX_WIDTH = 2560
+
+// PNG and JPEG pictures next to posts, by served path, with the WebP path the build serves them at.
+// A picture is left as is when a WebP of the same name already sits next to it.
+function webpTargets(postsDir: string) {
+  const targets: Record<string, string> = {}
+  for (const folder of existsSync(postsDir) ? readdirSync(postsDir) : []) {
+    const dir = join(postsDir, folder)
+    if (!statSync(dir).isDirectory()) continue
+    const files = new Set(readdirSync(dir))
+    for (const file of files) {
+      const webp = file.replace(/\.(png|jpe?g)$/i, '.webp')
+      if (webp !== file && !files.has(webp)) targets[`/media/posts/${folder}/${file}`] = `/media/posts/${folder}/${webp}`
+    }
+  }
+  return targets
+}
+
+// Writes the WebP version of each picture into outputDir, in the same folders as next to the posts.
+// Photos (JPEG) use lossy quality 85. Screenshots (PNG) are encoded both near-lossless and lossy at
+// quality 90, and the smaller one is kept: near-lossless wins on plain interfaces, lossy on screenshots
+// full of photos, and both keep text sharp.
+async function convertToWebp(postsDir: string, outputDir: string, targets: Record<string, string>, logger: ReturnType<typeof useLogger>) {
+  const { default: sharp } = await import('sharp')
+  const local = (path: string) => path.replace(/^\/media\/posts\//, '')
+  rmSync(outputDir, { recursive: true, force: true })
+  let before = 0
+  let after = 0
+  await Promise.all(Object.entries(targets).map(async ([from, to]) => {
+    const source = readFileSync(join(postsDir, local(from)))
+    const picture = () => sharp(source).rotate().resize({ width: WEBP_MAX_WIDTH, withoutEnlargement: true })
+    const encoded = /\.png$/i.test(from)
+      ? await Promise.all([
+          picture().webp({ nearLossless: true, quality: 60, effort: 5 }).toBuffer(),
+          picture().webp({ quality: 90, smartSubsample: true, effort: 5 }).toBuffer(),
+        ]).then(([a, b]) => a.length <= b.length ? a : b)
+      : await picture().webp({ quality: 85, effort: 5 }).toBuffer()
+    mkdirSync(dirname(join(outputDir, local(to))), { recursive: true })
+    writeFileSync(join(outputDir, local(to)), encoded)
+    before += source.length
+    after += encoded.length
+  }))
+  const mb = (n: number) => (n / 1024 / 1024).toFixed(1)
+  logger.success(`Converted ${Object.keys(targets).length} post pictures to WebP: ${mb(before)} MB → ${mb(after)} MB`)
 }
 
 // Reading time of every post, by folder: the words of its text at 220 words a minute,

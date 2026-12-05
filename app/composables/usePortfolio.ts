@@ -88,11 +88,16 @@ export function isRetrospective(post: Pick<PostMeta, 'date' | 'written'>) {
   return toDate(post.written).getTime() - toDate(post.date).getTime() > 60 * 24 * 3600 * 1000
 }
 
-/** Resolves a path relative to a post folder (./picture.jpg) to where it is served. */
+/**
+ * Resolves a path relative to a post folder (./picture.jpg) to where it is served.
+ * In the built site, PNG and JPEG pictures are served as WebP (see modules/portfolio).
+ */
 export function resolvePostMedia(src: string | undefined, postPath: string | undefined) {
-  if (!src || !postPath || /^(https?:)?\/\//.test(src) || src.startsWith('/')) return src
-  const folder = postPath.replace(/^\/posts\//, '')
-  return `/media/posts/${folder}/${src.replace(/^\.\//, '')}`
+  if (!src || /^(https?:)?\/\//.test(src)) return src
+  if (src.startsWith('/')) return data.mediaFiles[src] ?? src
+  if (!postPath) return src
+  const path = `/media/posts/${postPath.replace(/^\/posts\//, '')}/${src.replace(/^\.\//, '')}`
+  return data.mediaFiles[path] ?? path
 }
 
 // [width, height] of a picture next to a post, from its served path; undefined for other pictures

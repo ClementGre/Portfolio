@@ -18,7 +18,7 @@ Everything lives in `content/`, and is validated at build time by `modules/portf
   - `featured: <n>` puts a project on the home page, in that order.
   - `story: <post folder>` inlines that post on the entry page (its type must be `inlinable`, and it must list the entry).
   - `tags` are categories from `config.yaml`; `skills` is a free list (technologies, maker skills).
-- `posts/<YYYY-MM-slug>/index.md`: one folder per post, with its pictures and short clips next to it.
+- `posts/<YYYY-MM-slug>/index.md`: one folder per post, with its pictures and short clips next to it. Keep pictures as PNG or JPEG originals: the build converts them to WebP (at most 2560px wide) and the pages use those.
 
 ### Post frontmatter
 
