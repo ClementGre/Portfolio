@@ -2,7 +2,7 @@
 // Opens a small dialog with my email address, a copy button and a mail link.
 // The address is not in the page: it is decoded from site.emailKey when the dialog opens.
 const props = withDefaults(defineProps<{ variant?: 'button' | 'inline' | 'icon', label?: string, icon?: string }>(), {
-  icon: 'ph:envelope-simple',
+  icon: 'fa7-solid:envelope',
   variant: 'button',
   label: 'Email',
 })
@@ -59,16 +59,16 @@ onBeforeUnmount(() => clearTimeout(timer))
   <!-- A modal <dialog> opens in the browser's top layer, so it needs no teleport -->
   <dialog v-if="site.emailKey" ref="dialog" class="contact-dialog" :aria-labelledby="titleId" @click="onDialogClick">
     <div class="inner">
-      <button type="button" class="close" aria-label="Close" @click="dialog?.close()"><Icon name="ph:x"/></button>
+      <button type="button" class="close" aria-label="Close" @click="dialog?.close()"><Icon name="fa7-solid:xmark"/></button>
       <p :id="titleId" class="title">Write to me</p>
       <p class="hint">Questions, ideas or opportunities: send me an email.</p>
       <p class="address">{{ email }}</p>
       <div class="actions">
         <button type="button" class="action" @click="copy">
-          <Icon :name="copied ? 'ph:check-bold' : 'ph:copy'"/>{{ copied ? 'Copied' : 'Copy address' }}
+          <Icon :name="copied ? 'fa7-solid:check' : 'fa7-solid:copy'"/>{{ copied ? 'Copied' : 'Copy address' }}
         </button>
         <a v-if="email" :href="`mailto:${email}`" class="action primary">
-          <Icon name="ph:paper-plane-tilt"/>Open mail app
+          <Icon name="fa7-solid:paper-plane"/>Open mail app
         </a>
       </div>
     </div>

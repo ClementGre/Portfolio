@@ -66,7 +66,7 @@ useSeoMeta({
           <h2>{{ story.title }}</h2>
           <p class="meta">
             {{ formatDate(story.date) }}
-            <NuxtLink :to="story.path" class="permalink"><Icon name="ph:link-simple"/> Read as a post</NuxtLink>
+            <NuxtLink :to="story.path" class="permalink"><Icon name="fa7-solid:link"/> Read as a post</NuxtLink>
           </p>
         </div>
         <div class="story-body" :class="{ folded: foldable && !unfolded }">
@@ -74,8 +74,11 @@ useSeoMeta({
         </div>
         <div v-if="foldable && !unfolded" class="unfold">
           <button type="button" class="unfold-button" @click="unfolded = true">
-            Read the whole story <span class="minutes">· {{ minutes }} min</span><Icon name="ph:caret-down-bold"/>
+            Read the whole story <span class="minutes">· {{ minutes }} min</span><Icon name="fa7-solid:chevron-down"/>
           </button>
+          <NuxtLink :to="story.path" class="unfold-button secondary">
+            <Icon name="fa7-solid:link"/>Read as a post
+          </NuxtLink>
         </div>
       </div>
     </section>
@@ -156,7 +159,9 @@ useSeoMeta({
 // Folding itself is in main.styl: it depends on html.js, which scoped styles can't target
 .unfold
   display none
+  flex-wrap wrap
   justify-content center
+  gap .6rem
   margin-top -1rem
 
 .unfold-button
@@ -179,6 +184,16 @@ useSeoMeta({
   &:hover
     background var(--c-light)
     transform translateY(1px)
+
+  // The other way in: the story on its own page
+  &.secondary
+    text-decoration none
+    background white
+    box-shadow inset 0 0 0 1px var(--c-light)
+
+    &:hover
+      background var(--c-bg)
+      transform none
 
 .posts
   display flex

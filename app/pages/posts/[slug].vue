@@ -15,6 +15,7 @@ const linked = (p.entries ?? []).map(entryById).filter(e => !!e)
 const color = linked[0] ? entryColor(linked[0]) : t?.color
 // The cover is for cards and link previews; the body places its own pictures
 const cover = resolvePostMedia(p.cover, p.path)
+const minutes = readingMinutes(p.path)
 const storyOf = linked.filter(e => `/posts/${e.story}` === p.path)
 
 // Neighbours in the posts list, which is newest first
@@ -61,15 +62,16 @@ useHead({ script: [{ type: 'application/ld+json', innerHTML: JSON.stringify({
         <p class="meta">
           <Chip :label="t?.label ?? p.type" :color="t?.color" solid/>
           <time :datetime="toDate(p.date).toISOString().slice(0, 10)">{{ formatDate(p.date) }}</time>
+          <span v-if="minutes" class="minutes" :title="`About ${minutes} minute${minutes > 1 ? 's' : ''} to read`"><Icon name="fa7-solid:clock"/>{{ minutes }} min</span>
         </p>
         <h1>{{ p.title }}</h1>
         <p v-if="isRetrospective(p)" class="retro">
-          <Icon name="ph:clock-counter-clockwise"/>
+          <Icon name="fa7-solid:clock-rotate-left"/>
           Retrospective, written in {{ formatDate(p.written!, false) }}
         </p>
         <div v-if="linked.length" class="entries">
           <Chip v-for="e in linked" :key="e.id" :label="e.title" :color="entryColor(e)" :to="entryPath(e)">
-            <Icon name="ph:puzzle-piece"/>{{ e.title }}
+            <Icon name="fa7-solid:puzzle-piece"/>{{ e.title }}
           </Chip>
         </div>
       </div>
@@ -89,17 +91,19 @@ useHead({ script: [{ type: 'application/ld+json', innerHTML: JSON.stringify({
         </footer>
         <nav class="post-nav" aria-label="More posts">
           <NuxtLink v-if="older" :to="older.path" class="older">
-            <span class="dir"><Icon name="ph:arrow-left"/> Older</span>
+            <span class="dir"><Icon name="fa7-solid:arrow-left"/> Older</span>
             <span class="title">{{ older.title }}</span>
           </NuxtLink>
           <span v-else/>
           <NuxtLink v-if="newer" :to="newer.path" class="newer">
-            <span class="dir">Newer <Icon name="ph:arrow-right"/></span>
+            <span class="dir">Newer <Icon name="fa7-solid:arrow-right"/></span>
             <span class="title">{{ newer.title }}</span>
           </NuxtLink>
         </nav>
+        <!-- Where to go next: the pages of the entries this post is about, and every post -->
         <div class="all-posts">
-          <LinkButton href="/posts" text="All posts" icon="ph:list-bullets"/>
+          <LinkButton v-for="e in linked" :key="e.id" :href="entryPath(e)" :text="e.title" icon="fa7-solid:puzzle-piece" class="hue" :style="hueStyle(entryColor(e))"/>
+          <LinkButton href="/posts" text="All posts" icon="fa7-solid:list"/>
         </div>
       </div>
     </section>
@@ -117,10 +121,18 @@ useHead({ script: [{ type: 'application/ld+json', innerHTML: JSON.stringify({
 .meta
   display flex
   align-items center
+  flex-wrap wrap
   gap .6rem
   margin 1.4rem 0 .6rem
   color var(--c)
   font-size .95rem
+
+  .minutes
+    margin-left auto
+    display inline-flex
+    align-items center
+    gap .3rem
+    white-space nowrap
 
 h1
   margin 0
@@ -204,7 +216,9 @@ h1
 
 .all-posts
   display flex
+  flex-wrap wrap
   justify-content center
+  gap .6rem
   margin-top 1.5rem
 
 @media (max-width: 560px)

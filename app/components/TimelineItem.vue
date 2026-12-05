@@ -23,7 +23,7 @@ const st = computed(() => status(props.item.status))
     <NuxtLink :to="entryPath(item)" class="card glow">
       <div class="header">
         <img v-if="item.icon" :src="item.icon" :alt="''" loading="lazy">
-        <div v-else class="img-placeholder"><Icon name="ph:puzzle-piece"/></div>
+        <div v-else class="img-placeholder"><Icon name="fa7-solid:puzzle-piece"/></div>
         <div class="aside">
           <h3>{{ item.title }}</h3>
           <p v-if="item.org" class="org">{{ item.org }}</p>
@@ -34,7 +34,7 @@ const st = computed(() => status(props.item.status))
         </div>
       </div>
       <p class="tagline">{{ item.tagline }}</p>
-      <span class="read">Read more <Icon name="ph:arrow-right"/></span>
+      <span class="read">Read more <Icon name="fa7-solid:arrow-right"/></span>
     </NuxtLink>
   </li>
 </template>

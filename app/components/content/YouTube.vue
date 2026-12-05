@@ -12,7 +12,7 @@ const src = computed(() => `https://www.youtube-nocookie.com/embed/${props.id}?a
       <iframe v-if="playing" :src="src" :title="title ?? 'YouTube video'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen/>
       <button v-else type="button" :aria-label="`Play ${title ?? 'video'}`" @click="playing = true">
         <img :src="`https://i.ytimg.com/vi/${id}/hqdefault.jpg`" alt="" loading="lazy">
-        <span class="play"><Icon name="ph:play-fill"/></span>
+        <span class="play"><Icon name="fa7-solid:play"/></span>
       </button>
     </div>
     <figcaption v-if="title">{{ title }}</figcaption>

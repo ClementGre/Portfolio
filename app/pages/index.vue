@@ -35,10 +35,10 @@ useHead({ script: [{ type: 'application/ld+json', innerHTML: JSON.stringify({
         </p>
       </div>
       <div class="links" :data-reveal="0.2">
-        <LinkButton :href="site.links.github!" text="GitHub" icon="simple-icons:github"/>
-        <LinkButton :href="site.links.linkedin!" text="LinkedIn" icon="ph:linkedin-logo-fill"/>
+        <LinkButton :href="site.links.github!" text="GitHub" icon="fa7-brands:github"/>
+        <LinkButton :href="site.links.linkedin!" text="LinkedIn" icon="fa7-brands:linkedin"/>
         <ContactButton/>
-        <LinkButton href="/about" text="More about me" icon="ph:user"/>
+        <LinkButton href="/about" text="More about me" icon="fa7-solid:user"/>
       </div>
     </div>
   </section>
@@ -55,7 +55,7 @@ useHead({ script: [{ type: 'application/ld+json', innerHTML: JSON.stringify({
         </div>
       </div>
       <div class="more">
-        <LinkButton href="/projects" text="All projects" icon="ph:arrow-right"/>
+        <LinkButton href="/projects" text="All projects" icon="fa7-solid:arrow-right"/>
       </div>
     </div>
   </section>
@@ -79,7 +79,7 @@ useHead({ script: [{ type: 'application/ld+json', innerHTML: JSON.stringify({
         </div>
       </div>
       <div class="more">
-        <LinkButton href="/posts" text="All posts" icon="ph:arrow-right"/>
+        <LinkButton href="/posts" text="All posts" icon="fa7-solid:arrow-right"/>
       </div>
     </div>
   </section>

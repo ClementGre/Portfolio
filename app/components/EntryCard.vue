@@ -10,7 +10,7 @@ const st = computed(() => status(props.item.status))
   <NuxtLink :to="entryPath(item)" class="entry-card hue glow" :style="hueStyle(entryColor(item))">
     <div class="top">
       <img v-if="item.icon" :src="item.icon" alt="" loading="lazy">
-      <div v-else class="img-placeholder"><Icon name="ph:puzzle-piece"/></div>
+      <div v-else class="img-placeholder"><Icon name="fa7-solid:puzzle-piece"/></div>
       <Chip :label="st?.label ?? item.status" :color="st?.color" solid/>
     </div>
     <h3>{{ item.title }}</h3>
@@ -19,7 +19,7 @@ const st = computed(() => status(props.item.status))
       <div class="chips">
         <Chip v-for="t in item.tags.slice(0, 3)" :key="t" :label="tag(t)?.label ?? t" :color="tag(t)?.color"/>
       </div>
-      <Icon name="ph:arrow-up-right" class="arrow"/>
+      <Icon name="fa7-solid:arrow-up-right-from-square" class="arrow"/>
     </div>
   </NuxtLink>
 </template>

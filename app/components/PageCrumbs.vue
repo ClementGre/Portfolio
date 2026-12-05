@@ -17,7 +17,7 @@ function back(e: MouseEvent) {
 <template>
   <nav class="crumbs" aria-label="Breadcrumb">
     <NuxtLink :to="parent.to" class="back" :title="hasHistory ? 'Back' : props.parent.label" :aria-label="hasHistory ? 'Back' : props.parent.label" @click="back">
-      <Icon name="ph:arrow-left"/>
+      <Icon name="fa7-solid:arrow-left"/>
     </NuxtLink>
     <ol>
       <li><NuxtLink :to="parent.to">{{ parent.label }}</NuxtLink></li>

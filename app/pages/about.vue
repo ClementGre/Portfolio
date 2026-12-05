@@ -25,10 +25,10 @@ useSeoMeta({ title: 'About', ogTitle: 'About', description: site.description })
         </p>
       </div>
       <div class="links">
-        <LinkButton :href="site.links.github!" text="GitHub" icon="simple-icons:github"/>
-        <LinkButton :href="site.links.linkedin!" text="LinkedIn" icon="ph:linkedin-logo-fill"/>
+        <LinkButton :href="site.links.github!" text="GitHub" icon="fa7-brands:github"/>
+        <LinkButton :href="site.links.linkedin!" text="LinkedIn" icon="fa7-brands:linkedin"/>
         <ContactButton/>
-        <LinkButton :href="site.links.resume!" text="Resume (PDF)" icon="ph:file-text"/>
+        <LinkButton :href="site.links.resume!" text="Resume (PDF)" icon="fa7-solid:file-lines"/>
       </div>
     </div>
   </section>

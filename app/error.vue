@@ -13,7 +13,7 @@ useHead({ title: props.error.statusCode === 404 ? 'Not found' : 'Error' })
       <p class="lead">
         {{ error.statusCode === 404 ? 'This page doesn’t fit anywhere in the puzzle.' : error.message }}
       </p>
-      <LinkButton href="/" icon="ph:arrow-left" text="Back home" @click.prevent="clearError({ redirect: '/' })"/>
+      <LinkButton href="/" icon="fa7-solid:arrow-left" text="Back home" @click.prevent="clearError({ redirect: '/' })"/>
     </div>
   </section>
   <SiteFooter/>

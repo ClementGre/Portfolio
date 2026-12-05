@@ -18,13 +18,13 @@ const minutes = computed(() => readingMinutes(props.post.path))
         <Chip :label="t?.label ?? post.type" :color="t?.color" solid/>
         <time :datetime="String(post.date).slice(0, 10)">{{ formatDate(post.date) }}</time>
         <span v-if="isRetrospective(post)" class="retro">· written {{ formatDate(post.written!, false) }}</span>
-        <span v-if="minutes" class="minutes" :title="`About ${minutes} minute${minutes > 1 ? 's' : ''} to read`"><Icon name="ph:clock"/>{{ minutes }} min</span>
+        <span v-if="minutes" class="minutes" :title="`About ${minutes} minute${minutes > 1 ? 's' : ''} to read`"><Icon name="fa7-solid:clock"/>{{ minutes }} min</span>
       </p>
       <h3>{{ post.title }}</h3>
       <p v-if="post.summary" class="summary">{{ post.summary }}</p>
       <div v-if="!hideEntries && linked.length" class="entries">
         <Chip v-for="e in linked" :key="e.id" :label="e.title" :color="entryColor(e)" :to="entryPath(e)">
-          <Icon name="ph:puzzle-piece"/>{{ e.title }}
+          <Icon name="fa7-solid:puzzle-piece"/>{{ e.title }}
         </Chip>
       </div>
     </div>

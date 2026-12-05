@@ -5,10 +5,10 @@ const props = defineProps<{ item: Entry }>()
 const { status, tag } = usePortfolio()
 const st = computed(() => status(props.item.status))
 const linkIcon = (url: string) =>
-  url.includes('github.com') ? 'simple-icons:github'
-    : url.includes('reddit.com') ? 'simple-icons:reddit'
-      : url.includes('youtube.com') ? 'simple-icons:youtube'
-        : 'ph:arrow-up-right'
+  url.includes('github.com') ? 'fa7-brands:github'
+    : url.includes('reddit.com') ? 'fa7-brands:reddit-alien'
+      : url.includes('youtube.com') ? 'fa7-brands:youtube'
+        : 'fa7-solid:arrow-up-right-from-square'
 </script>
 
 <template>
@@ -23,7 +23,7 @@ const linkIcon = (url: string) =>
     <p class="tagline">{{ item.tagline }}</p>
     <div class="meta">
       <Chip :label="st?.label ?? item.status" :color="st?.color" solid/>
-      <span class="period"><Icon name="ph:calendar-blank"/>{{ formatPeriod(item.period) }}</span>
+      <span class="period"><Icon name="fa7-solid:calendar"/>{{ formatPeriod(item.period) }}</span>
       <Chip v-for="t in item.tags" :key="t" :label="tag(t)?.label ?? t" :color="tag(t)?.color" :to="item.kind === 'project' ? `/projects?tag=${t}` : undefined"/>
     </div>
     <div v-if="item.links.length" class="links">

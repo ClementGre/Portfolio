@@ -10,8 +10,8 @@ const { site } = usePortfolio()
         <!-- All four from Font Awesome, so they share one style and one box -->
         <a :href="site.links.github" target="_blank" rel="me noopener" aria-label="GitHub"><Icon name="fa7-brands:github"/></a>
         <a :href="site.links.linkedin" target="_blank" rel="me noopener" aria-label="LinkedIn"><Icon name="fa7-brands:linkedin"/></a>
-        <ContactButton variant="icon" label="Email" icon="fa7-solid:envelope"/>
-        <RssButton icon-only icon="fa7-solid:rss"/>
+        <ContactButton variant="icon" label="Email"/>
+        <RssButton icon-only/>
       </div>
     </div>
   </footer>
