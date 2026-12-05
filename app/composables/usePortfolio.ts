@@ -94,3 +94,8 @@ export function resolvePostMedia(src: string | undefined, postPath: string | und
   const folder = postPath.replace(/^\/posts\//, '')
   return `/media/posts/${folder}/${src.replace(/^\.\//, '')}`
 }
+
+// [width, height] of a picture next to a post, from its served path; undefined for other pictures
+export function mediaSize(src: string | undefined) {
+  return src ? data.mediaSizes[src] : undefined
+}

@@ -1,6 +1,7 @@
-import { existsSync, readdirSync, readFileSync, rmSync, watch } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, rmSync, statSync, watch } from 'node:fs'
 import { join } from 'node:path'
 import { addTemplate, addTypeTemplate, defineNuxtModule, updateTemplates, useLogger } from '@nuxt/kit'
+import { imageSize } from 'image-size'
 import { parse } from 'yaml'
 import { z } from 'zod'
 import { configSchema, entrySchema, postSchema, type Entry, type PortfolioConfig } from './schema'
@@ -26,13 +27,13 @@ export default defineNuxtModule({
         if (nuxt.options.dev) logger.error(message)
         else throw new Error(message)
       }
-      return { config, entries, posts }
+      return { config, entries, posts, mediaSizes: mediaSizes(postsDir) }
     }
 
     addTemplate({
       filename: 'portfolio-data.mjs',
       write: true,
-      getContents: () => `export default ${JSON.stringify({ config: hideEmail(data.config), entries: data.entries })}`,
+      getContents: () => `export default ${JSON.stringify({ config: hideEmail(data.config), entries: data.entries, mediaSizes: data.mediaSizes })}`,
     })
     addTypeTemplate({
       filename: 'types/portfolio-data.d.ts',
@@ -40,6 +41,7 @@ export default defineNuxtModule({
   const data: {
     config: import('${join(nuxt.options.rootDir, 'modules/portfolio/schema')}').PortfolioConfig
     entries: import('${join(nuxt.options.rootDir, 'modules/portfolio/schema')}').Entry[]
+    mediaSizes: Record<string, [number, number]>
   }
   export default data
 }`,
@@ -179,4 +181,22 @@ function loadAndValidate(contentDir: string) {
   }
 
   return { config, entries, posts, errors }
+}
+
+// Width and height of every picture next to a post, by served path, so pages can reserve
+// their space and galleries can lay pictures out by aspect ratio before they load
+function mediaSizes(postsDir: string) {
+  const sizes: Record<string, [number, number]> = {}
+  for (const folder of existsSync(postsDir) ? readdirSync(postsDir) : []) {
+    const dir = join(postsDir, folder)
+    if (!statSync(dir).isDirectory()) continue
+    for (const file of readdirSync(dir).filter(f => /\.(png|jpe?g|webp|gif|avif)$/i.test(f))) {
+      try {
+        const { width, height, orientation } = imageSize(readFileSync(join(dir, file)))
+        if (width && height) sizes[`/media/posts/${folder}/${file}`] = orientation && orientation >= 5 ? [height, width] : [width, height]
+      }
+      catch {}
+    }
+  }
+  return sizes
 }

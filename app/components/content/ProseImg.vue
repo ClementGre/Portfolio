@@ -4,14 +4,19 @@
 const props = defineProps<{ src: string, alt?: string, title?: string, width?: string | number, height?: string | number }>()
 const postPath = inject<string | undefined>('postPath', undefined)
 const resolved = computed(() => resolvePostMedia(props.src, postPath))
+// Known sizes reserve the picture's space before it loads, and let galleries lay it out by ratio
+const size = computed(() => mediaSize(resolved.value))
+const w = computed(() => props.width ?? size.value?.[0])
+const h = computed(() => props.height ?? size.value?.[1])
+const ratio = computed(() => w.value && h.value ? { '--ratio': Number(w.value) / Number(h.value) } : undefined)
 </script>
 
 <template>
-  <figure v-if="title" class="prose-figure">
-    <img :src="resolved" :alt="alt" :width="width" :height="height" loading="lazy">
+  <figure v-if="title" class="prose-figure" :style="ratio">
+    <img :src="resolved" :alt="alt" :width="w" :height="h" loading="lazy">
     <figcaption>{{ title }}</figcaption>
   </figure>
-  <img v-else :src="resolved" :alt="alt" :width="width" :height="height" loading="lazy" class="prose-img">
+  <img v-else :src="resolved" :alt="alt" :width="w" :height="h" loading="lazy" class="prose-img" :style="ratio">
 </template>
 
 <style scoped lang="stylus">
