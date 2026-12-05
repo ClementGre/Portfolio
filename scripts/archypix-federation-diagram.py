@@ -43,15 +43,15 @@ def label(x, y, n, lines, c, anchor='start'):
         for i, l in enumerate(lines):
             text(x + (8 if i == 0 else 0), y + i * 17, l, 13, fill=c)
 
-W, H = 960, 556
+W, H = 1050, 556
 
 # Domains
-add(f'<rect x="16" y="104" width="552" height="436" rx="18" fill="{pink["bg"]}" stroke="{pink["light"]}" stroke-width="1.5"/>')
-text(40, 140, 'example.com', 21, 700, pink['darker'], 'start')
+add(f'<rect x="16" y="104" width="600" height="436" rx="18" fill="{pink["bg"]}" stroke="{pink["light"]}" stroke-width="1.5"/>')
+text(40, 140, 'archypix.com', 21, 700, pink['darker'], 'start')
 text(40, 163, 'One identity domain, several backends', 14, fill=pink['c'], anchor='start')
-add(f'<rect x="620" y="104" width="324" height="436" rx="18" fill="{blue["bg"]}" stroke="{blue["light"]}" stroke-width="1.5"/>')
-text(644, 140, 'other.org', 21, 700, blue['darker'], 'start')
-text(644, 163, 'One backend, its own resolver', 14, fill=blue['c'], anchor='start')
+add(f'<rect x="668" y="104" width="366" height="436" rx="18" fill="{blue["bg"]}" stroke="{blue["light"]}" stroke-width="1.5"/>')
+text(692, 140, 'example.com', 21, 700, blue['darker'], 'start')
+text(692, 163, 'Self-hosted: one backend, no resolver', 14, fill=blue['c'], anchor='start')
 
 # Arrowheads
 add('<defs>')
@@ -60,43 +60,46 @@ for name, c in [('grey', grey), ('pink', pink['c']), ('pinkmid', pink['mid']), (
 add('</defs>')
 
 # Client, outside both domains
-add(f'<rect x="170" y="16" width="240" height="48" rx="24" fill="{white}" stroke="{grey}" stroke-width="1.5"/>')
-text(290, 45, 'Web app · WebDAV client', 15, 700, ink)
+add(f'<rect x="330" y="16" width="240" height="48" rx="24" fill="{white}" stroke="{grey}" stroke-width="1.5"/>')
+text(450, 45, 'Web app · WebDAV client', 15, 700, ink)
 
-# Boxes
-add(f'<rect x="160" y="196" width="260" height="72" rx="10" fill="{white}" stroke="{pink["mid"]}" stroke-width="1.5"/>')
-text(290, 226, 'Resolver', 17, 700, pink['darker'])
-text(290, 250, 'example.com/archypix-resolver', 13.5, fill=pink['c'], mono=True)
-box(40, 400, 210, 110, 'Backend 1', 'b1.example.com', '@dave · @erin', pink)
-box(330, 400, 210, 110, 'Backend 2', 'b2.example.com', '@alice', pink)
-box(680, 400, 220, 110, 'Backend', 'other.org', '@bob', blue)
+# archypix.com: a resolver in front of two backends
+add(f'<rect x="110" y="196" width="260" height="72" rx="10" fill="{white}" stroke="{pink["mid"]}" stroke-width="1.5"/>')
+text(240, 226, 'Resolver', 17, 700, pink['darker'])
+text(240, 250, 'archypix.com/archypix-resolver', 13.5, fill=pink['c'], mono=True)
+box(40, 400, 210, 110, 'Backend 1', 'b1.archypix.com', '@dave · @erin', pink)
+box(360, 400, 220, 110, 'Backend 2', 'b2.archypix.com', '@alice', pink)
 
 # 1. The app asks the resolver which backend holds Alice
-add(f'<path d="M290 64V193" stroke="{grey}" stroke-width="1.8" fill="none" marker-end="url(#a-grey)"/>')
-label(300, 128, '1', ['where is', '@alice:example.com?'], grey)
+add(f'<path d="M382 64L291 193" stroke="{grey}" stroke-width="1.8" fill="none" marker-end="url(#a-grey)"/>')
+label(352, 130, '1', ['where is', '@alice:archypix.com?'], grey)
 # 2. Then talks to that backend directly
-add(f'<path d="M410 40C520 40 525 300 492 397" stroke="{grey}" stroke-width="1.8" fill="none" marker-end="url(#a-grey)"/>')
-label(392, 342, '2', ['REST, WebDAV'], grey)
+add(f'<path d="M520 64V397" stroke="{grey}" stroke-width="1.8" fill="none" marker-end="url(#a-grey)"/>')
+label(528, 300, '2', ['REST,', 'WebDAV'], grey)
 
 # Backends register with the resolver, and look users up through it
-add(f'<path d="M145 400L246 271" stroke="{pink["mid"]}" stroke-width="1.6" fill="none" marker-end="url(#a-pinkmid)"/>')
-add(f'<path d="M435 400L334 271" stroke="{pink["mid"]}" stroke-width="1.6" fill="none" marker-end="url(#a-pinkmid)"/>')
-text(290, 318, 'register at startup,', 13.5, fill=pink['c'])
-text(290, 336, 'look up users', 13.5, fill=pink['c'])
+add(f'<path d="M145 400L200 271" stroke="{pink["mid"]}" stroke-width="1.6" fill="none" marker-end="url(#a-pinkmid)"/>')
+add(f'<path d="M430 400L300 271" stroke="{pink["mid"]}" stroke-width="1.6" fill="none" marker-end="url(#a-pinkmid)"/>')
+text(278, 322, 'register at startup,', 13.5, fill=pink['c'])
+text(278, 340, 'look up users', 13.5, fill=pink['c'])
 # Federation also links backends of the same domain
-add(f'<path d="M253 466H327" stroke="{pink["mid"]}" stroke-width="1.6" stroke-dasharray="5 4" fill="none" marker-start="url(#a-pinkmid)" marker-end="url(#a-pinkmid)"/>')
-text(290, 455, 'federation', 13, fill=pink['c'])
+add(f'<path d="M253 466H357" stroke="{pink["mid"]}" stroke-width="1.6" stroke-dasharray="5 4" fill="none" marker-start="url(#a-pinkmid)" marker-end="url(#a-pinkmid)"/>')
+text(305, 455, 'federation', 13, fill=pink['c'])
 
-# other.org answers resolution itself, always with its own address
-add(f'<path d="M762 400C762 310 818 310 818 397" stroke="{blue["c"]}" stroke-width="1.6" fill="none" marker-end="url(#a-blue)"/>')
-text(790, 266, 'answers resolution itself:', 13.5, fill=blue['c'])
-text(790, 287, '/archypix-resolver → other.org', 13.5, fill=blue['c'], mono=True)
+# example.com: only /archypix-resolver is forwarded to the backend, which always answers with itself
+add(f'<rect x="740" y="222" width="270" height="68" rx="10" fill="{white}" fill-opacity=".6" stroke="{blue["mid"]}" stroke-width="1.5" stroke-dasharray="6 4"/>')
+text(875, 251, 'example.com/archypix-resolver', 13.5, fill=blue['c'], mono=True)
+text(875, 273, 'only this path is forwarded', 13, fill=blue['c'], italic=True)
+box(745, 400, 260, 110, 'Backend', 'archypix-back.example.com', '@bob', blue)
+add(f'<path d="M780 290V397" stroke="{blue["c"]}" stroke-width="1.6" fill="none" marker-end="url(#a-blue)"/>')
+text(793, 336, 'answers with itself:', 13.5, fill=blue['c'], anchor='start')
+text(793, 356, 'archypix-back.example.com', 13.5, fill=blue['c'], anchor='start', mono=True)
 
-# 3. Backend 2 finds Bob's backend, 4. and shares with it
-add(f'<path d="M540 425H677" stroke="{pink["c"]}" stroke-width="1.8" stroke-dasharray="6 4" fill="none" marker-end="url(#a-pink)"/>')
-label(546, 370, '3', ['where is', '@bob:other.org?'], pink['c'])
-add(f'<path d="M543 484H677" stroke="{pink["c"]}" stroke-width="2.4" fill="none" marker-start="url(#a-pink)" marker-end="url(#a-pink)"/>')
-label(546, 526, '4', ['federated share'], pink['c'])
+# 3. Backend 2 asks example.com where Bob lives, 4. then shares with his backend
+add(f'<path d="M583 418H640V256H737" stroke="{pink["c"]}" stroke-width="1.8" stroke-dasharray="6 4" fill="none" marker-end="url(#a-pink)"/>')
+label(690, 204, '3', ['where is @bob:example.com?'], pink['c'])
+add(f'<path d="M586 480H742" stroke="{pink["c"]}" stroke-width="2.4" fill="none" marker-start="url(#a-pink)" marker-end="url(#a-pink)"/>')
+label(682, 529, '4', ['federated share'], pink['c'])
 
 body = '\n'.join(parts)
 
@@ -109,7 +112,7 @@ with tempfile.TemporaryDirectory() as tmp:
     font = base64.b64encode(open(out, 'rb').read()).decode()
 
 svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-labelledby="t">
-<title id="t">Archypix federation: example.com runs a resolver in front of two backends, other.org runs a single backend that resolves its own users</title>
+<title id="t">Archypix federation: archypix.com runs a resolver in front of two backends, while example.com forwards its resolver path to a single self-hosted backend</title>
 <style>
 @font-face {{ font-family: D; font-weight: 400 700; src: url(data:font/woff2;base64,{font}) format("woff2"); }}
 text {{ font-family: D, Georgia, serif; }}

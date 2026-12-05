@@ -77,7 +77,7 @@ But the bigger change is decentralization. I wanted Archypix to scale infinitely
 
 My federation protocol is inspired by [Matrix](https://matrix.org/)'s. Users are written `@username:domain.com`, and a [WebFinger](https://webfinger.net/)-like protocol resolves `domain.com` to the Archypix backend that actually handles a given user.
 
-![Archypix federation: example.com runs a resolver in front of two backends, while other.org runs a single backend that resolves its own users](./federation.svg "Alice, on example.com, shares with Bob, on other.org: the app asks the resolver where Alice lives (1) and talks to her backend (2), which finds Bob's backend (3) and shares with it (4)")
+![Archypix federation: archypix.com runs a resolver in front of two backends, while example.com forwards its resolver path to a single self-hosted backend](./federation.svg "Alice, on archypix.com, shares with Bob, self-hosted on example.com: the app asks the resolver where Alice lives (1) and talks to her backend (2), which asks example.com where Bob lives (3) and shares with his backend (4)")
 
 ## 5. June 2026: building it with Claude Code
 
