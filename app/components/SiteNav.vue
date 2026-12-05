@@ -15,7 +15,7 @@ const active = (to: string) => route.path === to || route.path.startsWith(`${to}
   <nav :class="{ home: isHome }">
     <div class="inner">
       <NuxtLink to="/" class="brand" :aria-label="`${site.name}, home`">
-        <span class="initials">CG</span>
+        <Monogram class="initials" />
         <span class="name">{{ site.name }}</span>
       </NuxtLink>
       <div class="links">
@@ -65,16 +65,11 @@ nav
   color $p-green-darker
 
   .initials
-    font-family var(--outline)
-    font-weight 700
     font-size 1.15rem
-    letter-spacing -.02em
-    color transparent
-    -webkit-text-stroke 1px $p-green-dark
-    transition color .3s ease
+    color $p-green-dark
 
   &:hover .initials
-    color $p-green-light
+    --fill $p-green-light
 
   .name
     font-weight 700
