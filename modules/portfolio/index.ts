@@ -203,7 +203,7 @@ function mediaSizes(postsDir: string, optimized: Record<string, string>) {
   for (const folder of existsSync(postsDir) ? readdirSync(postsDir) : []) {
     const dir = join(postsDir, folder)
     if (!statSync(dir).isDirectory()) continue
-    for (const file of readdirSync(dir).filter(f => /\.(png|jpe?g|webp|gif|avif)$/i.test(f))) {
+    for (const file of readdirSync(dir).filter(f => /\.(png|jpe?g|webp|gif|avif|svg)$/i.test(f))) {
       try {
         const { width, height, orientation } = imageSize(readFileSync(join(dir, file)))
         if (!width || !height) continue
