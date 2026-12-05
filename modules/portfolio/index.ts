@@ -27,13 +27,13 @@ export default defineNuxtModule({
         if (nuxt.options.dev) logger.error(message)
         else throw new Error(message)
       }
-      return { config, entries, posts, mediaSizes: mediaSizes(postsDir) }
+      return { config, entries, posts, mediaSizes: mediaSizes(postsDir), readingMinutes: readingMinutes(postsDir) }
     }
 
     addTemplate({
       filename: 'portfolio-data.mjs',
       write: true,
-      getContents: () => `export default ${JSON.stringify({ config: hideEmail(data.config), entries: data.entries, mediaSizes: data.mediaSizes })}`,
+      getContents: () => `export default ${JSON.stringify({ config: hideEmail(data.config), entries: data.entries, mediaSizes: data.mediaSizes, readingMinutes: data.readingMinutes })}`,
     })
     addTypeTemplate({
       filename: 'types/portfolio-data.d.ts',
@@ -42,6 +42,7 @@ export default defineNuxtModule({
     config: import('${join(nuxt.options.rootDir, 'modules/portfolio/schema')}').PortfolioConfig
     entries: import('${join(nuxt.options.rootDir, 'modules/portfolio/schema')}').Entry[]
     mediaSizes: Record<string, [number, number]>
+    readingMinutes: Record<string, number>
   }
   export default data
 }`,
@@ -199,4 +200,25 @@ function mediaSizes(postsDir: string) {
     }
   }
   return sizes
+}
+
+// Reading time of every post, by folder: the words of its text at 220 words a minute,
+// leaving out the frontmatter, comments, code, pictures, link targets and component syntax
+function readingMinutes(postsDir: string) {
+  const minutes: Record<string, number> = {}
+  for (const folder of existsSync(postsDir) ? readdirSync(postsDir) : []) {
+    const file = join(postsDir, folder, 'index.md')
+    if (!existsSync(file)) continue
+    const text = readFileSync(file, 'utf8')
+      .replace(/^---\r?\n[\s\S]*?\r?\n---/, '')
+      .replace(/<!--[\s\S]*?-->/g, '')
+      .replace(/```[\s\S]*?```/g, '')
+      .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+      .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+      .replace(/^\s*::.*$/gm, '')
+      .replace(/\{[^}]*\}/g, '')
+    const words = text.split(/\s+/).filter(w => /[\p{L}\p{N}]/u.test(w)).length
+    minutes[folder] = Math.max(1, Math.round(words / 220))
+  }
+  return minutes
 }

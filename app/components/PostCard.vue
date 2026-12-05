@@ -6,6 +6,7 @@ const { type, entryById, entryPath, entryColor, hueStyle } = usePortfolio()
 const t = computed(() => type(props.post.type))
 const linked = computed(() => props.post.entries.map(entryById).filter(e => !!e))
 const cover = computed(() => resolvePostMedia(props.post.cover, props.post.path))
+const minutes = computed(() => readingMinutes(props.post.path))
 </script>
 
 <template>
@@ -17,6 +18,7 @@ const cover = computed(() => resolvePostMedia(props.post.cover, props.post.path)
         <Chip :label="t?.label ?? post.type" :color="t?.color" solid/>
         <time :datetime="String(post.date).slice(0, 10)">{{ formatDate(post.date) }}</time>
         <span v-if="isRetrospective(post)" class="retro">· written {{ formatDate(post.written!, false) }}</span>
+        <span v-if="minutes" class="minutes" :title="`About ${minutes} minute${minutes > 1 ? 's' : ''} to read`"><Icon name="ph:clock"/>{{ minutes }} min</span>
       </p>
       <h3>{{ post.title }}</h3>
       <p v-if="post.summary" class="summary">{{ post.summary }}</p>
@@ -62,6 +64,7 @@ const cover = computed(() => resolvePostMedia(props.post.cover, props.post.path)
   flex-shrink 0
 
 .body
+  flex 1
   min-width 0
 
 .meta
@@ -72,6 +75,14 @@ const cover = computed(() => resolvePostMedia(props.post.cover, props.post.path)
   gap .5rem
   font-size .85rem
   color var(--c)
+
+// Pushed to the right end of the meta line, which spans the card
+.minutes
+  margin-left auto
+  display inline-flex
+  align-items center
+  gap .25rem
+  white-space nowrap
 
 h3
   margin .45rem 0 .3rem

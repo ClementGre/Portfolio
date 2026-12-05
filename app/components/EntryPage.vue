@@ -18,13 +18,9 @@ provide('postPath', story.value?.path)
 
 // A long story starts folded, so the posts below stay within reach.
 // Folding only applies with JavaScript (html.js), since unfolding needs it.
-const countWords = (node: unknown): number => typeof node === 'string'
-  ? node.split(/\s+/).filter(Boolean).length
-  : Array.isArray(node) ? node.reduce((n, child) => n + countWords(child), 0) : 0
-const words = computed(() => countWords((story.value?.body as { value?: unknown } | undefined)?.value))
-const foldable = computed(() => words.value > 700)
+const minutes = computed(() => readingMinutes(story.value?.path) ?? 0)
+const foldable = computed(() => minutes.value >= 4)
 const unfolded = ref(false)
-const minutes = computed(() => Math.max(1, Math.round(words.value / 220)))
 
 const paragraphs = item.description.split('\n').filter(Boolean)
 

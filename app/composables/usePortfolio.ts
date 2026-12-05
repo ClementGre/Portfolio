@@ -99,3 +99,8 @@ export function resolvePostMedia(src: string | undefined, postPath: string | und
 export function mediaSize(src: string | undefined) {
   return src ? data.mediaSizes[src] : undefined
 }
+
+// Minutes to read a post, from its path (/posts/<folder>)
+export function readingMinutes(postPath: string | undefined) {
+  return postPath ? data.readingMinutes[postPath.replace(/^\/posts\//, '')] : undefined
+}
