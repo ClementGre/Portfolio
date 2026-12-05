@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const props = defineProps<{ href: string, text: string, icon?: string }>()
-const external = computed(() => /^https?:\/\//.test(props.href))
+const external = computed(() => opensInNewTab(props.href))
 </script>
 
 <template>

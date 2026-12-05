@@ -109,3 +109,8 @@ export function mediaSize(src: string | undefined) {
 export function readingMinutes(postPath: string | undefined) {
   return postPath ? data.readingMinutes[postPath.replace(/^\/posts\//, '')] : undefined
 }
+
+// Links to other sites (http, https) and to files (/resume.pdf, /media/…) open in a new tab
+export function opensInNewTab(href: string | undefined) {
+  return !!href && (/^https?:\/\//.test(href) || /^\/[^?#]*\.[a-z0-9]+(?:[?#]|$)/i.test(href))
+}
