@@ -69,7 +69,8 @@ export default defineNuxtModule({
 
     // When building, pictures are converted to WebP before Nitro lists the public files,
     // and served next to the post's other media; the pages already point to the WebP files.
-    nuxt.hook('nitro:build:before', () => convertToWebp(postsDir, webpDir, data.mediaFiles, logger))
+    if (!nuxt.options.dev)
+      nuxt.hook('nitro:build:before', () => convertToWebp(postsDir, webpDir, data.mediaFiles, logger))
 
     // Only a post's media is public: drop the Markdown sources, and the pictures that were
     // converted, from the served copy
