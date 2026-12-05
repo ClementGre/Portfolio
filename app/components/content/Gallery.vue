@@ -40,18 +40,18 @@
     object-fit cover
 
 // One picture: caption beside it, picture up to two thirds of the width
-.gallery:not(:has(figure ~ figure, img ~ img, p ~ p)) :deep(.prose-figure)
+.gallery:not(:has(.prose-figure ~ .prose-figure, img ~ img, p ~ p)) :deep(.prose-figure)
   display grid
   grid-template-columns 2fr 1fr
   align-items center
   gap 1.4rem
 
-  figcaption
+  .caption
     margin 0
     text-align left
 
 @media (max-width: 600px)
-  .gallery:not(:has(figure ~ figure, img ~ img, p ~ p)) :deep(.prose-figure)
+  .gallery:not(:has(.prose-figure ~ .prose-figure, img ~ img, p ~ p)) :deep(.prose-figure)
     grid-template-columns 1fr
     gap 0
 

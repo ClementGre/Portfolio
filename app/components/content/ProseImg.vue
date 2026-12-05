@@ -2,6 +2,8 @@
 // Markdown images. Paths relative to the post folder (./picture.jpg) are served from /media/posts/<folder>/.
 // A title becomes a caption: ![Alt text](./picture.jpg "Caption")
 // A click opens the picture full size; diagrams (SVG) are shown at least 56rem wide there, scrolling on phones.
+// Markdown puts pictures inside a <p>, where <figure> is not allowed (the browser would close the paragraph
+// and the page would no longer match what Vue renders), so the figure is made of spans shown as blocks.
 const props = defineProps<{ src: string, alt?: string, title?: string, width?: string | number, height?: string | number }>()
 const postPath = inject<string | undefined>('postPath', undefined)
 const resolved = computed(() => resolvePostMedia(props.src, postPath))
@@ -28,10 +30,10 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <figure v-if="title" class="prose-figure" :style="ratio">
+  <span v-if="title" class="prose-figure" role="figure" :aria-label="title" :style="ratio">
     <img :src="resolved" :alt="alt" :width="w" :height="h" loading="lazy" class="zoomable" tabindex="0" @click="open = true" @keydown.enter="open = true">
-    <figcaption>{{ title }}</figcaption>
-  </figure>
+    <span class="caption">{{ title }}</span>
+  </span>
   <img v-else :src="resolved" :alt="alt" :width="w" :height="h" loading="lazy" class="prose-img zoomable" :style="ratio" tabindex="0" @click="open = true" @keydown.enter="open = true">
   <Teleport to="body">
     <Transition name="fade">
@@ -50,9 +52,11 @@ onBeforeUnmount(() => {
   cursor zoom-in
 
 .prose-figure
+  display block
   margin 1.6em 0
 
-  figcaption
+  .caption
+    display block
     margin-top .5em
     text-align center
     font-size .9rem

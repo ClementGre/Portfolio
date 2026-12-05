@@ -49,6 +49,11 @@ function onDialogClick(e: MouseEvent) {
   if (e.target === dialog.value) dialog.value?.close()
 }
 onBeforeUnmount(() => clearTimeout(timer))
+
+// The dialog is rendered in <body> once the page is running: the button can sit inside a paragraph,
+// where a <dialog> is not allowed, and the address is only decoded in the browser anyway
+const mounted = ref(false)
+onMounted(() => mounted.value = true)
 </script>
 
 <template>
@@ -56,8 +61,8 @@ onBeforeUnmount(() => clearTimeout(timer))
     <Icon v-if="variant !== 'inline'" :name="props.icon" class="icon"/>
     <span v-if="variant !== 'icon'">{{ props.label }}</span>
   </button>
-  <!-- A modal <dialog> opens in the browser's top layer, so it needs no teleport -->
-  <dialog v-if="site.emailKey" ref="dialog" class="contact-dialog" :aria-labelledby="titleId" @click="onDialogClick">
+  <Teleport v-if="mounted && site.emailKey" to="body">
+  <dialog ref="dialog" class="contact-dialog" :aria-labelledby="titleId" @click="onDialogClick">
     <div class="inner">
       <button type="button" class="close" aria-label="Close" @click="dialog?.close()"><Icon name="fa7-solid:xmark"/></button>
       <p :id="titleId" class="title">Write to me</p>
@@ -73,6 +78,7 @@ onBeforeUnmount(() => clearTimeout(timer))
       </div>
     </div>
   </dialog>
+  </Teleport>
 </template>
 
 <style scoped lang="stylus">
