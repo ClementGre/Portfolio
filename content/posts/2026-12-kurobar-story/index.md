@@ -10,8 +10,6 @@ lang: en
 
 <!-- Originally posted on LinkedIn. The video is shared with the announcement post, so it is stored only once. -->
 
-🛠️ I built KuroBar, my own macOS menu bar.
-
 After more than a year customizing my bar with SketchyBar, I had pushed it as far as it could go. So I built my own Swift app.
 
 It's black and exactly as tall as the notch, which disappears into it. App menus are rebuilt with tighter spacing, leaving room for music, calendar, system stats and VPNs, with custom popups.
