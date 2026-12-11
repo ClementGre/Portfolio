@@ -1,6 +1,24 @@
 # Work, school and association experience. Same schema as projects.yaml (see modules/portfolio/schema.ts).
 # These are the entries shown on the timeline.
 
+- id: enedis
+  kind: work
+  title: Platform Engineering Intern
+  org: Enedis
+  tagline: Final-year internship on Enedis's internal Kubernetes platform, serverless functions and meta-monitoring
+  description: |
+    Final-year internship in the team that runs Enedis's internal Kubernetes platform: a multi-cluster offer on private infrastructure, hosting the applications of the IT department.
+    Evaluating Knative for a scale-to-zero Function-as-a-Service offer: cold-start latency, autoscaling, and how it fits the platform's network model and tenant isolation. The goal is a recommendation on going to production, and the rollout if it holds up.
+    Building meta-monitoring outside the clusters, sharing as few failure domains with them as possible, so that a failure of the monitoring stack itself raises an alert instead of going silent.
+    If time allows: layer-7 network observability with Cilium and Hubble, and a Grafana dashboard summing up the health of every cluster.
+  tags: [infra]
+  skills: [Kubernetes, Knative, Observability, Cilium, Grafana]
+  period: { start: 2027-01, end: 2027-06 }
+  status: in-progress
+  icon: /icons/enedis.svg
+  links:
+    - { label: Enedis, url: https://www.enedis.fr/ }
+
 - id: wavestone
   kind: work
   title: IT Consultant
